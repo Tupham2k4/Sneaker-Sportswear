@@ -1,0 +1,281 @@
+@media (max-width: 740px) {
+  #nav > li {
+    display: block;
+  }
+  #nav li a {
+    padding: 0 5px;
+  }
+  ul.products li {
+    flex-basis: 50%;
+    /* Chia mỗi item chiếm 50% của hàng */
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #header .mobile-menu-btn {
+    cursor: pointer;
+  }
+  
+  .flex-container {
+    display: block;
+    padding: 10px;
+  }
+  #search-box:hover #search-text,
+  #search-box #search-text:valid {
+    width: 85px;
+  }
+  ul.products li .product-top a.buy-now {
+    bottom: 0px;
+    opacity: 1;
+  }
+  .container {
+    padding: 6px;
+  }
+  .muahang {
+    flex-direction: column;
+  }
+
+  .muahang button {
+    width: auto;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  #dathang {
+    margin-bottom: 5px;
+    width: 30%;
+  }
+
+  #giohang {
+    width: 30%;
+    margin: 0;
+    margin-top: 10px;
+    margin-left: 15px;
+  }
+
+  .footer .container1 .row {
+    display: block;
+  }
+
+  .footer .container1 .row .footer-col {
+    padding: 0;
+  }
+
+  .p-1 {
+    display: none;
+  }
+
+  ul.products li .product-top a.buy-now {
+    padding: 4px 0px;
+  }
+
+  .slick-slide {
+    display: inline-block;
+  }
+
+  .slick-prev,
+  .slick-next {
+    font-size: 20px;
+    /* Adjust the size if needed */
+  }
+
+  .slick-prev {
+    left: 10px;
+  }
+
+  .slick-next {
+    right: 10px;
+  }
+  .slideshow-container .next {
+    right: 0;
+  }
+  .image-item {
+    gap: 12px;
+  }
+  .delivery-content {
+    flex-direction: column;
+  }
+  .form-group {
+    padding: 10px;
+    width: 300px;
+  }
+  .muahang .option-group {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Giảm khoảng cách giữa các phần tử */
+    width: 100%;
+  }
+
+  .muahang .button-group {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép các nút xuống dòng */
+    gap: 5px; /* Khoảng cách giữa các nút */
+    justify-content: flex-start; /* Căn chỉnh nút theo hàng ngang */
+  }
+
+  .muahang .color-button,
+  .muahang .size-button {
+    min-width: 50px;
+    font-size: 12px;
+    padding: 6px 10px;
+    width: auto; /* Các nút có thể co giãn khi cần */
+    text-align: center;
+  }
+  .container2 {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  .left-section {
+    width: 100%;
+    padding-right: 0;
+  }
+  .right-section {
+    width: 100%;
+  }
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+    width: 100%;
+  }
+  .contact-form-wrapper {
+    padding: 15px;
+}
+
+.form-row {
+    flex-direction: column; /* Xếp dọc các phần tử */
+    gap: 10px; /* Giảm khoảng cách giữa các phần tử */
+    margin-bottom: 10px;
+}
+
+.form-group {
+    width: 100%; /* Chiếm toàn bộ chiều rộng */
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 8px 12px;
+    font-size: 14px; /* Giảm kích thước chữ cho mobile */
+}
+
+.submit-btn {
+    width: 100%; /* Nút submit chiếm full width */
+    padding: 10px;
+    font-size: 15px;
+}
+
+/* Điều chỉnh map trên mobile */
+.map-section iframe {
+    height: 300px;
+}
+
+/* Điều chỉnh thông tin liên hệ */
+.contact-info-grid {
+    grid-template-columns: 1fr; /* 1 cột duy nhất */
+    gap: 15px;
+}
+
+.contact-card {
+    text-align: center;
+}
+.contact-form .form-row,
+    .contact-form .form-group,
+    .contact-form .submit-btn {
+        display: block;
+        width: 100%;
+    }
+    
+    .contact-form .form-group {
+        margin-bottom: 15px;
+    }
+}
+
+@media (min-width: 1024px) {
+  #header .mobile-menu-btn {
+    display: none;
+  }
+  .muahang button {
+    font-size: 20px;
+  }
+  .slideshow-container img {
+    width: 83%;
+  }
+  .next {
+    right: 16%;
+  }
+  .image-item {
+    width: 80%;
+  }
+
+  #dathang {
+    font-size: 20px;
+  }
+
+  #giohang {
+    margin-left: 40px;
+    font-size: 20px;
+  }
+  .muahang .color-button,
+  .muahang .size-button {
+    padding: 10px 16px;
+    min-width: 80px;
+    font-size: 14px;
+  }
+  #dathang {
+    font-size: 20px;
+    margin-left: 80px;
+  }
+  #giohang {
+    margin-left: 90px;
+    font-size: 20px;
+  }
+  .benefits ul{
+    width: 48px;
+  }
+}
+
+/*tablet*/
+@media (min-width: 740px) and (max-width: 1023px) {
+  #header .mobile-menu-btn {
+    display: none;
+  }
+  #nav li a {
+    padding: 0 20px;
+  }
+  .muahang button {
+    font-size: 20px;
+  }
+
+  #dathang {
+    font-size: 20px;
+  }
+
+  #giohang {
+    margin-left: 40px;
+    font-size: 20px;
+  }
+  #search-box:hover #search-text,
+  #search-box #search-text:valid {
+    width: 75px;
+  }
+  .slideshow-container .next {
+    right: 0;
+  }
+  .container2 {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  .left-section {
+    width: 100%;
+    padding-right: 0;
+  }
+  .right-section {
+    width: 100%;
+  }
+  .benefits {
+    flex-direction: column;
+  }
+}

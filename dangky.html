@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký - Sneaker Sportswear</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./fonts/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <style>
+        body {
+            background: url('./image/background.jpg');
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+
+        #wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #form-register {
+            max-width: 400px;
+            background: rgba(0, 0, 0, 80%);
+            flex-grow: 1;
+            padding: 30px 30px 40px;
+            box-shadow: 0px 0px 17px 2px rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        .form-heading {
+            font-size: 25px;
+            color: #f5f5f5;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            border-bottom: 1px solid #fff;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group i {
+            color: #fff;
+            font-size: 14px;
+            padding-right: 10px;
+        }
+
+        .form-input {
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: #f5f5f5;
+            flex-grow: 1;
+            padding: 8px 0;
+        }
+
+        .form-input::placeholder {
+            color: #f5f5f5;
+            opacity: 0.7;
+        }
+
+        #eye i {
+            padding-right: 0;
+            cursor: pointer;
+        }
+
+        .form-submit {
+            background: #28a745;
+            border: none;
+            color: #fff;
+            width: 100%;
+            padding: 12px 10px;
+            transition: 0.25s ease-in-out;
+            margin-top: 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-submit:hover {
+            background: #218838;
+        }
+
+        .avatar-upload {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            margin: 0 auto 10px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            position: relative;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload input[type="file"] {
+            display: none;
+        }
+
+        .avatar-upload label {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .avatar-upload label:hover {
+            background: #0069d9;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <form action="" id="form-register" onsubmit="return registerUser()">
+            <h1 class="form-heading">Đăng ký tài khoản</h1>
+            
+            <div class="avatar-upload">
+                <div class="avatar-preview" id="avatarPreview">
+                    <img src="image/default-avatar.jpg" id="avatarImage" alt="Ảnh đại diện">
+                </div>
+                <input type="file" id="avatarInput" accept="image/*">
+                <label for="avatarInput">Chọn ảnh đại diện</label>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" class="form-input" placeholder="Họ và tên" id="fullname" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="form-input" placeholder="Email" id="email" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" class="form-input" placeholder="Số điện thoại" id="phone" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-input" placeholder="Mật khẩu" id="password" required>
+                <div id="eye">
+                    <i class="fas fa-eye" onclick="togglePassword('password', this)"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-input" placeholder="Nhập lại mật khẩu" id="confirmPassword" required>
+                <div id="eye">
+                    <i class="fas fa-eye" onclick="togglePassword('confirmPassword', this)"></i>
+                </div>
+            </div>
+            <input type="submit" value="Đăng ký" class="form-submit">
+            
+            <div class="login-link">
+                <a href="dangnhap.html">Đã có tài khoản? Đăng nhập ngay</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Hiển thị ảnh đại diện khi chọn file
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarImage').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Hiển thị/ẩn mật khẩu
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        // Xử lý đăng ký user
+        async function registerUser() {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const avatarInput = document.getElementById('avatarInput');
+            
+            // Kiểm tra mật khẩu trùng khớp
+            if (password !== confirmPassword) {
+                alert("Mật khẩu không trùng khớp!");
+                return false;
+            }
+            
+            // Kiểm tra email hợp lệ
+            if (!validateEmail(email)) {
+                alert("Email không hợp lệ!");
+                return false;
+            }
+            // Xử lý avatar
+            let avatarBase64 = 'image/default-avatar.jpg';
+            if (avatarInput.files.length > 0) {
+            try {
+                 avatarBase64 = await getBase64Image(avatarInput.files[0]);
+                } catch (error) {
+                console.error("Lỗi chuyển đổi ảnh:", error);
+                }
+            }
+            // Tạo user object
+            const user = {
+                id: generateUserId(),
+                fullname: fullname,
+                email: email,
+                phone: phone,
+                password: password, // Trong thực tế nên mã hóa mật khẩu
+                avatar: avatarBase64,  // Lưu base64 hoặc đường dẫn mặc định
+                registerDate: new Date().toISOString(),
+                isAdmin: false
+            };
+            
+            // Lưu user vào localStorage
+            if (saveUser(user)) {
+                alert("Đăng ký thành công!");
+                window.location.href = "dangnhap.html";
+            }
+            return false;
+        }
+        
+        // Chuyển ảnh sang base64
+        function getBase64Image(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+        
+        // Tạo ID ngẫu nhiên cho user
+        function generateUserId() {
+            return 'user_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Validate email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Lưu user vào localStorage
+        function saveUser(user) {
+            try {
+                let users = JSON.parse(localStorage.getItem('users')) || [];
+                if (users.some(u => u.email.toLowerCase() === user.email.toLowerCase())) {
+                    alert("Email đã tồn tại!");
+                    return false;
+                }
+                users.push(user);
+                localStorage.setItem('users', JSON.stringify(users));
+                return true;
+            } catch (e) {
+                console.error("Lỗi localStorage:", e);
+                alert("Lỗi hệ thống!");
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

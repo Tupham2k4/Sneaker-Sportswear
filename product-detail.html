@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sneaker</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="./fonts/themify-icons-font/themify-icons/themify-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"
+      integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"
+      integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/fontawesome.css"
+      integrity="sha512-cthOKe/4lOYemrk67LVjq91iYQtTrzjSMaeW0wEv1wEAHvnTwEgjSw7ArjXwx4PJ1FNg8pgw0W5RcJgxIzmlxw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <header>
+      <img src="./image/banner.png" style="width: 100%; height: auto" />
+    </header>
+  </head>
+  <body>
+    <style>
+      .filtering {
+        padding: 12px;
+        margin: 5px;
+      }
+
+      .filtering img {
+        width: 100%;
+        padding: 0px;
+      }
+
+      .product-item {
+        margin: 5px;
+      }
+
+      .muahang .product-options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding-bottom: 10px;
+        width: fit-content;
+      }
+      .muahang .option-group {
+        display: flex;
+        align-items: center;
+        gap: 10px; /* Khoảng cách giữa các phần tử */
+        flex-wrap: nowrap; /* Ngăn các phần tử xuống dòng */
+        overflow-x: auto; /* Cho phép cuộn ngang nếu cần */
+        white-space: wrap; /* Giữ các nút trên cùng một dòng */
+      }
+
+      .muahang .button-group {
+        display: flex;
+        flex-wrap: wrap; /* Ngăn các nút xuống dòng */
+        gap: 5px; /* Khoảng cách giữa các nút */
+        overflow-x: auto; /* Tạo thanh cuộn ngang nếu cần */
+      }
+
+      .muahang .color-button,
+      .muahang .size-button {
+        min-width: 50px; /* Đảm bảo kích thước phù hợp */
+        font-size: 14px;
+        padding: 8px 12px;
+        text-align: center;
+        white-space: wrap; /* Ngăn text bị xuống dòng */
+      }
+
+      .muahang .color-button:hover,
+      .muahang .size-button:hover {
+        background-color: #f0f0f0;
+        border-color: #000;
+      }
+
+      .muahang .color-button.active,
+      .muahang .size-button.active {
+        background-color: #000;
+        color: white;
+        border-color: #000;
+      }
+      .muahang .option-group b {
+        width: 80px;
+        text-align: left;
+      }
+      .slick-prev {
+        left: 4px;
+        top: 42%;
+        transform: translateY(-250%);
+        z-index: 1;
+        left: 0;
+      }
+      .slick-prev::before {
+        color: black !important;
+      }
+      .slick-next {
+        right: 5px;
+        top: 42%;
+        transform: translateY(-250%);
+        z-index: 1;
+        right: 0;
+      }
+      .slick-next::before {
+        color: black !important;
+      }
+      .slick-list {
+        overflow: hidden; /* Giới hạn vùng hiển thị để không bị tràn */
+      }
+      .slick-track {
+        display: flex;
+      }
+      .muahang p {
+        color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14pt;
+        margin-top: 15px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        cursor: pointer;
+      }
+      .muahang p:hover {
+        color: red;
+      }
+      .product-infomation {
+        margin-top: 15px;
+      }
+      .product-infomation p {
+        font-size: 11pt;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: normal;
+        color: black;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+      }
+      .product-infomation p:hover {
+        color: black;
+      }
+      .color-button.active,
+      .size-button.active {
+        border: 2px solid #000;
+        background-color: #000;
+        color: white;
+      }
+      .btn-order {
+        border: none;
+        padding: 5px 10px;
+        background-color: rgba(12, 202, 255, 0.912);
+        color: white;
+        border-radius: 5px;
+        margin-left: 5px;
+        cursor: pointer;
+      }
+    </style>
+    <!-- Thêm div thông tin user -->
+    <div
+      id="user-info"
+      style="
+        position: fixed;
+        top: 10px;
+        right: 80px;
+        color: white;
+        z-index: 1000;
+        display: none;
+      "
+    >
+      <span id="username-display"></span>
+      <a href="#" onclick="logout()" style="color: white; margin-left: 10px"
+        >Đăng xuất</a
+      >
+    </div>
+    <div id="main">
+      <div id="header">
+        <ul id="nav">
+          <li><a href="trangchu.html">Trang chủ</a></li>
+          <li><a href="gioithieu.html">Giới thiệu</a></li>
+          <li><a href="sanpham.html">Sản phẩm</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+          <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+        <div id="mobile-menu" class="mobile-menu-btn">
+          <i
+            class="fal fa-bars fa-lg"
+            style="color: white; font-size: 20px; line-height: 46px"
+          ></i>
+        </div>
+        <form id="search-box" onsubmit="return false;">
+          <input type="text" id="search-text" placeholder="Tìm kiếm" required />
+          <button id="search-icon" onclick="performSearch()">
+            <i class="far fa-search fa-lg" style="color: white"></i>
+          </button>
+        </form>
+        <!-- Thay thế phần user icon hiện tại bằng đoạn code này -->
+        <div class="user" id="user-container">
+          <a href="dangnhap.html" id="user-link">
+            <img
+              id="user-avatar"
+              src="image/default-avatar.jpg"
+              style="display: none"
+            />
+            <i
+              id="user-icon"
+              class="fal fa-user fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i>
+          </a>
+          <div class="user-menu" id="user-menu">
+            <ul>
+              <li>
+                <a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a>
+              </li>
+              <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+              <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="shopping">
+          <a href="#"
+            ><i
+              class="fal fa-shopping-cart fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart">
+      <h2 class="cart-title">Giỏ Hàng</h2>
+
+      <!-- CONTENT  -->
+      <div class="cart-content"></div>
+
+      <!-- TOTAL   -->
+      <div class="total">
+        <div class="total-title">Tổng</div>
+        <div class="total-price">0đ</div>
+      </div>
+      <!-- BUY BUTTON  -->
+      <button type="button" class="btn-buy">Mua ngay</button>
+      <!-- CART CLOSE  -->
+      <i class="fal fa-times fa-xs" id="cart-close"></i>
+    </div>
+
+    <div id="product-detail"></div>
+    <a href="" class="product-text">#Sản phẩm tương tự</a>
+    <p style="text-align: center; font-size: 11pt">Có thể bạn sẽ thích</p>
+    <ul class="products filtering">
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=3" class="product-thumb">
+              <img
+                src="image/giay_sneaker.jpeg"
+                alt="Giày Sneaker nam BN0114"
+              />
+            </a>
+            <a href="product-detail.html?id=3" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=3" class="product-name"
+              >Giày Sneaker nam BN0114</a
+            >
+            <div class="product-price">239.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=5" class="product-thumb">
+              <img
+                src="image/converse.jpg"
+                alt="Giày sneakers Converse Chuck Taylor All Star 1970s"
+              />
+            </a>
+            <a href="product-detail.html?id=5" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=5" class="product-name"
+              >Giày sneakers Converse Chuck Taylor All Star 1970s</a
+            >
+            <div class="product-price">2.000.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=9" class="product-thumb">
+              <img
+                src="image/bitis2.png"
+                alt="Giày thể thao Just Do It nam nữ loại đẹp"
+              />
+            </a>
+            <a href="product-detail.html?id=9" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=9" class="product-name"
+              >Giày thể thao Just Do It nam nữ loại đẹp</a
+            >
+            <div class="product-price">980.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=15" class="product-thumb">
+              <img
+                src="image/nike_jordan1_2.jpg"
+                alt="Giày Air Jordan 1 Low Taxi Yellow"
+              />
+            </a>
+            <a href="product-detail.html?id=15" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=15" class="product-name"
+              >Giày Air Jordan 1 Low Taxi Yellow</a
+            >
+            <div class="product-price">600.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=14" class="product-thumb">
+              <img
+                src="image/adidas3.jpg"
+                alt="Adidas Valstripes 2 ADV “Black/White Stripes”"
+              />
+            </a>
+            <a href="product-detail.html?id=14" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=14" class="product-name"
+              >Adidas Valstripes 2 ADV “Black/White Stripes”</a
+            >
+            <div class="product-price">890.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=17" class="product-thumb">
+              <img src="image/Gucci.jpg" alt="Giày Thể Thao Gucci môi bẩn" />
+            </a>
+            <a href="product-detail.html?id=17" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=17" class="product-name"
+              >Giày Thể Thao Gucci môi bẩn</a
+            >
+            <div class="product-price">3.250.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=18" class="product-thumb">
+              <img
+                src="image/gucci-ducky.jpg"
+                alt="Giày Thể Thao Nam Gucci x Disney Donald Duck Ace"
+              />
+            </a>
+            <a href="product-detail.html?id=18" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=18" class="product-name"
+              >Giày Thể Thao Nam Gucci x Disney Donald Duck Ace</a
+            >
+            <div class="product-price">9.150.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=4" class="product-thumb">
+              <img
+                src="image/bitis.jpg"
+                alt="Giày Thể Thao Nam Biti's Hunter Street x Vietmax: Faith Edition"
+              />
+            </a>
+            <a href="product-detail.html?id=4" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=4" class="product-name"
+              >Giày Thể Thao Nam Biti's Hunter Street x Vietmax: Faith
+              Edition</a
+            >
+            <div class="product-price">1.500.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=19" class="product-thumb">
+              <img
+                src="image/puma.jpg"
+                alt="SLIPSTREAM BBALL MEN'S SNEAKERS SHOES - WHITE"
+              />
+            </a>
+            <a href="product-detail.html?id=19" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=19" class="product-name"
+              >SLIPSTREAM BBALL MEN'S SNEAKERS SHOES - WHITE</a
+            >
+            <div class="product-price">3.100.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=20" class="product-thumb">
+              <img src="image/MLB.jpg" alt="Giày MLB Chunky Liner Mid" />
+            </a>
+            <a href="product-detail.html?id=20" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=20" class="product-name"
+              >Giày MLB Chunky Liner Mid</a
+            >
+            <div class="product-price">3.400.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=23" class="product-thumb">
+              <img
+                src="image/bitis3.jpg"
+                alt="Giày Thể Thao Nam Bitis Hunter X"
+              />
+            </a>
+            <a href="product-detail.html?id=23" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=23" class="product-name"
+              >Giày Thể Thao Nam Bitis Hunter X
+            </a>
+            <div class="product-price">1.200.000đ</div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=24" class="product-thumb">
+              <img
+                src="image/LV2.jpg"
+                alt="Giày Thể Thao LV Trainer Black Monogram Textile"
+              />
+            </a>
+            <a href="product-detail.html?id=24" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=24" class="product-name"
+              >Giày Thể Thao LV Trainer Black Monogram Textile</a
+            >
+            <div class="product-price">1.850.000đ</div>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <a href="" class="product-text">#Thương hiệu nổi tiếng</a>
+    <p style="text-align: center; font-size: 11pt">
+      Chúng tôi luôn mang đến cho bạn những sản phẩm<br />
+      tốt nhất của các thương hiệu nổi tiếng trên thế giới
+    </p>
+    <br />
+    <div class="container">
+      <div class="brand-box">
+        <div class="brand-item">
+          <a href="#"><img src="image/nike_logo.jpg" alt="Nike Logo" /></a>
+        </div>
+        <div class="brand-item">
+          <a href="#"><img src="image/adidas_logo.jpg" alt="Adidas Logo" /></a>
+        </div>
+        <div class="brand-item">
+          <a href="#"><img src="image/bitis_logo.jpg" alt="Biti's Logo" /></a>
+        </div>
+        <div class="brand-item">
+          <a href="#"><img src="image/LV_logo.png" alt="LV Logo" /></a>
+        </div>
+        <div class="brand-item">
+          <a href="#"
+            ><img src="image/converse_logo.jpg" alt="Converse Logo"
+          /></a>
+        </div>
+        <div class="brand-item">
+          <a href="#"><img src="image/MLB_logo.png" alt="MLB Logo" /></a>
+        </div>
+      </div>
+    </div>
+    <br /><br />
+    <footer class="footer">
+      <div class="container1">
+        <div class="row">
+          <div class="footer-col">
+            <h4>Thông tin liên hệ</h4>
+            <p>
+              Sneaker Sportware là nhà phân phối các sản phẩm giày thể thao,
+              thời trang của các hãng nổi tiếng
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>CONTACT US</h4>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Khu 7, xã Thanh Uyên, huyện
+              Tam Nông, tỉnh Phú Thọ
+            </p>
+            <p><i class="fas fa-phone-alt"></i> Phone: 0367495771</p>
+            <p>
+              <i class="fas fa-envelope"></i> Email: quangtupham2k4@gmail.com
+            </p>
+            <p>
+              <i class="fas fa-shopping-cart"></i> Shopee:
+              shopee.vn/sneakersportware
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>GET SOCIAL</h4>
+            <div class="social-links">
+              <a href="https://www.facebook.com/profile.php?id=100046952413826"
+                ><i class="fab fa-facebook fa-lg" style="color: #0e54cd"></i
+              ></a>
+              <a href="https://www.youtube.com/@hagiayen5644"
+                ><i class="fab fa-youtube fa-lg" style="color: #e40c0c"></i
+              ></a>
+              <a href=""
+                ><i class="fab fa-linkedin fa-lg" style="color: #0951ce"></i
+              ></a>
+              <a href=""><i class="fab fa-instagram fa-lg"></i></a>
+            </div>
+            <h4>Thanh toán</h4>
+            <div class="pay">
+              <a href="#"
+                ><i class="fab fa-cc-paypal fa-lg" style="color: #74c0fc"></i
+              ></a>
+              <a href="#"
+                ><i class="fab fa-cc-visa fa-lg" style="color: #74c0fc"></i
+              ></a>
+              <a href="#"><i class="fab fa-apple-pay fa-lg"></i></a>
+              <a href="#"
+                ><i class="fab fa-cc-discover fa-lg" style="color: #74c0fc"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+      <i class="fal fa-arrow-to-top"></i>
+    </button>
+    <!-- Nút Mobile khi responsive -->
+    <script>
+      var header = document.getElementById("header");
+      var mobileMenu = document.getElementById("mobile-menu");
+      mobileMenu.onclick = function () {
+        var isClose = header.clientHeight === 46;
+        if (isClose) {
+          header.style.height = "auto";
+        } else {
+          header.style.height = "46px";
+        }
+      };
+    </script>
+
+    <!-- SlickSlider -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"
+      integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.js"
+      integrity="sha512-eP8DK17a+MOcKHXC5Yrqzd8WI5WKh6F1TIk5QZ/8Lbv+8ssblcz7oGC8ZmQ/ZSAPa7ZmsCU4e/hcovqR8jfJqA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="text/javascript">
+      $(".filtering").slick({
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        responsive: [
+          {
+            breakpoint: 740,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 1,
+            },
+          },
+        ],
+      });
+
+      var filtered = false;
+
+      $(".js-filter").on("click", function () {
+        if (filtered === false) {
+          $(".filtering").slick("slickFilter", ":even");
+          $(this).text("Unfilter Slides");
+          filtered = true;
+        } else {
+          $(".filtering").slick("slickUnfilter");
+          $(this).text("Filter Slides");
+          filtered = false;
+        }
+      });
+    </script>
+    <script>
+      // Lấy phần tử nút scroll-to-top
+      let mybutton = document.getElementById("myBtn");
+
+      window.addEventListener("scroll", function () {
+        if (document.documentElement.scrollTop > 200) {
+          mybutton.classList.add("show");
+          mybutton.classList.remove("hide");
+        } else {
+          //127.0.0.1:3000/product-detail.html
+          http: mybutton.classList.add("hide");
+          setTimeout(() => {
+            mybutton.classList.remove("show");
+          }, 300); // Ẩn sau khi hiệu ứng hoàn thành
+        }
+      });
+
+      // Cuộn lên với hiệu ứng mượt
+      function topFunction() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+    <!-- Lấy dữ liệu sản phẩm -->
+    <script src="js/database.js"></script>
+    <!--Hiệu ứng nút-->
+    <script src="js/button.js"></script>
+    <!-- Giỏ hàng -->
+    <script src="js/giohang.js"></script>
+  </body>
+  <script>
+    // Kiểm tra đăng nhập khi trang tải
+    document.addEventListener("DOMContentLoaded", function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get("id");
+
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const product = products.find((p) => p.id == productId);
+
+      if (product) {
+        document.getElementById("product-detail").innerHTML = `
+      <div class="flex-container">
+        <div class="muahang">
+          <div class="slideshow-container">
+            ${product.images
+              .map(
+                (img) =>
+                  `<div class="mySlides fade"><img src="${img}" class="product-img" /></div>`
+              )
+              .join("")}
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+          </div>
+          <div class="image-item">
+            ${product.images
+              .map(
+                (img, index) =>
+                  `<img src="${img}" alt="" onclick="currentSlide(${
+                    index + 1
+                  })" />`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="muahang">
+          <h3 class="product-title">${product.name}</h3>
+          <span class="product-money">${product.price}</span>
+          <div class="product-options">
+            <div class="option-group">
+              <b>Màu sắc</b>
+              <div class="button-group">
+                ${product.colors
+                  .map(
+                    (color) => `<button class="color-button">${color}</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="option-group">
+              <b>Size</b>
+              <div class="button-group">
+                ${product.sizes
+                  .map((size) => `<button class="size-button">${size}</button>`)
+                  .join("")}
+              </div>
+            </div>
+          </div>
+          <a href="thanhtoan.html" id="dathang" class="btn-order">Đặt hàng</a>
+          <button id="giohang" class="add-cart"><i class="far fa-shopping-cart"></i> Giỏ hàng</button>
+          <p>Mô tả sản phẩm</p>
+          <div class="product-infomation">
+            <p>${product.infor1}</p>
+            <p>${product.infor2}</p>
+            <p>${product.infor3}</p>
+            <p>${product.infor4}</p>
+          </div>
+        </div>
+      </div>`;
+      } else {
+        document.getElementById("product-detail").innerHTML =
+          "<p>Sản phẩm không tồn tại.</p>";
+      }
+      addEvents(); // Gọi lại để gán sự kiện cho nút "add-cart"
+      var slideIndex = 1;
+      showSlides(slideIndex);
+      function plusSlides(n) {
+        showSlides((slideIndex += n));
+      }
+      function currentSlide(n) {
+        showSlides((slideIndex = n));
+      }
+      function showSlides(n) {
+        var slides = document.getElementsByClassName("mySlides");
+        if (n > slides.length) {
+          slideIndex = 1;
+        }
+        if (n < 1) {
+          slideIndex = slides.length;
+        }
+        for (var i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        slides[slideIndex - 1].style.display = "block";
+      }
+      if (!localStorage.getItem("products")) {
+        localStorage.setItem("products", JSON.stringify(products));
+      }
+    });
+
+    // Hàm đăng xuất
+    function logout() {
+      localStorage.removeItem("isUserLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "trangchu.html";
+    }
+  </script>
+  <script>
+    // Kiểm tra đăng nhập khi trang tải
+    document.addEventListener("DOMContentLoaded", function () {
+      const isLoggedIn = localStorage.getItem("isUserLoggedIn");
+      const userAvatar = document.getElementById("user-avatar");
+      const userIcon = document.getElementById("user-icon");
+      const userMenu = document.getElementById("user-menu");
+      const user = document.querySelector(".user");
+
+      user.addEventListener("mouseenter", function () {
+        userMenu.style.display = "block";
+      });
+
+      user.addEventListener("mouseleave", function () {
+        userMenu.style.display = "none";
+      });
+      if (isLoggedIn === "true") {
+        const user = JSON.parse(localStorage.getItem("currentUser"));
+        if (user) {
+          // Hiển thị tên và nút đăng xuất
+          document.getElementById("user-info").style.display = "block";
+          document.getElementById("username-display").textContent =
+            user.fullname || user.email;
+
+          // Hiển thị avatar hoặc icon
+          if (user.avatar && user.avatar !== "image/default-avatar.jpg") {
+            userAvatar.src = user.avatar;
+            userAvatar.style.display = "block";
+            userIcon.style.display = "none";
+          } else {
+            userIcon.classList.add("fa-user-check");
+          }
+        }
+      }
+    });
+
+    // Hàm đăng xuất
+    function logout() {
+      localStorage.removeItem("isUserLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "trangchu.html";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      const isLoggedIn = localStorage.getItem("isUserLoggedIn");
+      const userAvatar = document.getElementById("user-avatar");
+      const userIcon = document.getElementById("user-icon");
+
+      if (isLoggedIn === "true") {
+        const user = JSON.parse(localStorage.getItem("currentUser"));
+        if (user) {
+          // Hiển thị avatar hoặc icon
+          if (user.avatar && user.avatar !== "image/default-avatar.jpg") {
+            userAvatar.src = user.avatar;
+            userAvatar.style.display = "block";
+            userIcon.style.display = "none";
+          } else {
+            userIcon.classList.add("fa-user-check");
+          }
+        }
+      }
+    });
+  </script>
+</html>

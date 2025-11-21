@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Sneaker</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="../css/style-admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <h3>Sneaker Admin</h3>
+          <p>Trang quản trị hệ thống</p>
+        </div>
+
+        <ul class="admin-menu">
+          <li>
+            <a href="admin-dashboard.html" class="active"
+              ><i class="fas fa-tachometer-alt"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="admin-product.html"
+              ><i class="fas fa-shoe-prints"></i> Sản phẩm</a
+            >
+          </li>
+          <li>
+            <a href="admin-orders.html"
+              ><i class="fas fa-shopping-cart"></i> Đơn hàng</a
+            >
+          </li>
+          <li>
+            <a href="admin-analysis.html"
+              ><i class="fas fa-shopping-cart"></i> Phân tích doanh số</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="admin-main">
+        <div class="admin-header">
+          <h2>Dashboard</h2>
+          <div class="admin-user">
+            <img src="../image/default-avatar.jpg" alt="Admin Avatar" />
+            <span id="adminName">Admin Name</span>
+            <button class="logout-btn" onclick="adminLogout()">
+              <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+          <div class="stat-card">
+            <h3>Tổng sản phẩm</h3>
+            <p id="totalProducts">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Tổng đơn hàng</h3>
+            <p id="totalOrders">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Tổng khách hàng</h3>
+            <p id="totalCustomers">0</p>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="recent-orders">
+          <h3>Đơn hàng gần đây</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersTable">
+              <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script src="js/database.js"></script>
+    <!-- Thay thế phần script cuối file bằng đoạn code sau -->
+    <script>
+      // Kiểm tra đăng nhập
+      document.addEventListener("DOMContentLoaded", function () {
+        const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+
+        if (!currentAdmin) {
+          window.location.href = "admin-login.html";
+          return;
+        }
+
+        // Hiển thị tên admin
+        document.getElementById("adminName").textContent =
+          currentAdmin.name || "Admin";
+
+        // Load thống kê
+        updateDashboardStats();
+      });
+
+      // Cập nhật thống kê dashboard
+      function updateDashboardStats() {
+        // Lấy tổng số sản phẩm
+        const products = JSON.parse(localStorage.getItem("products")) || [];
+        document.getElementById("totalProducts").textContent = products.length;
+
+        // Lấy tổng số đơn hàng
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        document.getElementById("totalOrders").textContent = orders.length;
+
+        // Lấy tổng số khách hàng (có thể lấy từ localStorage hoặc tính từ orders)
+        const customers = new Set();
+        orders.forEach((order) => {
+          if (order.email) customers.add(order.email);
+        });
+        document.getElementById("totalCustomers").textContent = customers.size;
+
+        // Hiển thị đơn hàng gần đây (5 đơn mới nhất)
+        renderRecentOrders(orders.slice(0, 5));
+      }
+
+      // Hiển thị đơn hàng gần đây
+      function renderRecentOrders(orders) {
+        const tbody = document.getElementById("recentOrdersTable");
+        tbody.innerHTML = "";
+
+        if (orders.length === 0) {
+          tbody.innerHTML = `
+              <tr>
+                  <td colspan="6" style="text-align: center;">Không có đơn hàng nào</td>
+              </tr>
+          `;
+          return;
+        }
+
+        orders.forEach((order) => {
+          const orderDate = new Date(order.date).toLocaleDateString("vi-VN");
+
+          tbody.innerHTML += `
+              <tr>
+                  <td>${order.id}</td>
+                  <td>${order.customer}</td>
+                  <td>${orderDate}</td>
+                  <td>${order.total.toLocaleString("vi-VN", {
+                    style: "currency",
+                    currency: "VND",
+                  })}</td>
+                  <td class="status-${order.status}">${getStatusText(
+            order.status
+          )}</td>
+                  <td>
+                      <button class="action-btn view-btn" onclick="viewOrderDetails(${
+                        order.id
+                      })">Xem</button>
+                  </td>
+              </tr>
+          `;
+        });
+      }
+
+      function getStatusText(status) {
+        const statusTexts = {
+          pending: "Chờ xử lý",
+          processing: "Đang xử lý",
+          shipped: "Đang giao",
+          completed: "Hoàn thành",
+          cancelled: "Đã hủy",
+        };
+        return statusTexts[status] || status;
+      }
+
+      function viewOrderDetails(orderId) {
+        // Chuyển đến trang quản lý đơn hàng với ID cụ thể
+        window.location.href = `admin-orders.html#order-${orderId}`;
+      }
+
+      function adminLogout() {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "admin-login.html";
+      }
+    </script>
+    <script>
+      const storedProducts = JSON.parse(localStorage.getItem("products")) || [];
+      document.getElementById("total-products").innerText =
+        storedProducts.length;
+    </script>
+  </body>
+</html>

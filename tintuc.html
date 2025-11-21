@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sneaker</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/style3.css">
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <header>
+      <img src="./image/banner.png" style="width: 100%; height: auto" />
+    </header>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <!-- Thêm div thông tin user -->
+     <div id="user-info" style="position: fixed; top: 10px; right: 80px; color: white; z-index: 1000; display: none;">
+      <span id="username-display"></span>
+      <a href="#" onclick="logout()" style="color: white; margin-left: 10px;">Đăng xuất</a>
+    </div>
+    <div id="main">
+        <div id="header">
+          <ul id="nav">
+            <li><a href="trangchu.html">Trang chủ</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+          </ul>
+          <div id="mobile-menu" class="mobile-menu-btn">
+            <i
+              class="fal fa-bars fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i>
+          </div>
+          <form id="search-box" onsubmit="return false;">
+            <input type="text" id="search-text" placeholder="Tìm kiếm" required />
+            <button id="search-icon" onclick="performSearch()">
+                <i class="far fa-search fa-lg" style="color: white"></i>
+            </button>
+        </form>
+          <div class="user" id="user-container">
+            <a href="dangnhap.html" id="user-link">
+              <img id="user-avatar" src="image/default-avatar.jpg" style="display: none;" />
+              <i id="user-icon" class="fal fa-user fa-lg" style="color: white; font-size: 20px; line-height: 46px;"></i>
+            </a>
+            <div class="user-menu" id="user-menu">
+              <ul>
+                <li><a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a></li>
+                <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+                <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="shopping">
+            <a href="#"
+              ><i
+                class="fal fa-shopping-cart fa-lg"
+                style="color: white; font-size: 20px; line-height: 46px"
+              ></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <!-- Giỏ hàng -->
+      <div class="cart">
+        <h2 class="cart-title">Giỏ Hàng</h2>
+  
+        <!-- Chi tiết sản phẩm  -->
+        <div class="cart-content"></div>
+  
+        <!-- Tổng tiền   -->
+        <div class="total">
+          <div class="total-title">Tổng</div>
+          <div class="total-price">0đ</div>
+        </div>
+        <!-- Button Mua ngay  -->
+        <button
+          type="button"
+          class="btn-buy"
+          onclick="window.location.href='thanhtoan.html'"
+        >
+          Mua ngay
+        </button>
+        <!-- Đóng giỏ hàng  -->
+        <i class="fal fa-times fa-xs" id="cart-close"></i>
+      </div>
+    <!-- Main Content -->
+    <main class="blog-main">
+        <div class="container">
+            <div class="blog-content">
+                <div class="blog-posts">
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=1">  
+                                <img src="image/baiviet1.jpg" alt="Cách chọn giày cho người bị viêm khớp bàn chân">
+                            </a>
+                            <div class="post-date">28/05/2024</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=1">Cách chọn giày cho người bị viêm khớp bàn chân</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Người bị viêm khớp bàn chân nên chọn giày có kích thước vừa vặn, điều chỉnh được phần mu bàn chân, có phần đế dày, cong để giảm áp lực lên các điểm đau...
+                            </div>
+                            <a href="post-detail.html?id=1">Chi tiết</a>
+                        </div>
+                    </div>
+
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=2"></a>
+                                <img src="image/baiviet2.jpg" alt="Mẹo khử mùi hôi giày mà không phải giặt">
+                            </a>
+                            <div class="post-date">28/08/2024</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=2">Mẹo khử mùi hôi giày mà không phải giặt</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Giày hôi không chỉ ảnh hưởng đến sự tự tin của bạn mà còn khiến người xung quanh cảm thấy khó chịu. Hơn nữa, việc mang giày hôi trong thời gian dài có thể sinh ra nấm mốc ở chân, gây tổn hại nghiêm trọng đến sức khỏe bàn chân...                                <a href="post-detail.html?id=2">Chi tiết</a>
+                        </div>
+                        <a href="post-detail.html?id=2">Chi tiết</a>
+                    </div>
+                    </div>
+
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=3"></a>
+                                <img src="image/baiviet3.jpg" alt="Nike - hãng giày ra đời từ bài luận trong trường đại học">
+                            </a>
+                            <div class="post-date">28/05/2024</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=3">Nike - hãng giày ra đời từ bài luận trong trường đại học</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Phil Knight nảy ra ý tưởng về Nike nhờ tham gia đội tuyển điền kinh của trường và trải nghiệm trong các lớp học về kinh doanh. Từ một bài luận tại trường đại học, ông đã xây dựng nên một trong những thương hiệu giày thể thao lớn nhất thế giới, một câu chuyện đầy cảm hứng về tinh thần khởi nghiệp và sáng tạo...                        </div>
+                        </div>
+                        <a href="post-detail.html?id=3">Chi tiết</a>
+                    </div>   
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=4"></a>
+                                <img src="image/baiviet4(1).jpg" alt="Adidas - từ xưởng giày sau nhà thành công ty hàng đầu thế giới">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=4">Adidas - từ xưởng giày sau nhà thành công ty hàng đầu thế giới</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Adolf Dassler bỏ học làm bánh để mở xưởng giày, lèo lái Adidas qua nhiều thăng trầm của kinh tế Đức sau chiến tranh. Từ một xưởng giày nhỏ trong phòng giặt của gia đình, ông đã xây dựng nên một thương hiệu đồ thể thao hàng đầu thế giới, minh chứng cho sức mạnh của đam mê và sự sáng tạo...                        
+                            </div>
+                            <a href="post-detail.html?id=4">Chi tiết</a>
+                    </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=5"></a>
+                                <img src="image/baiviet5.jpg" alt="Trung Quốc phát triển giày phân hủy sinh học">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=5">Trung Quốc phát triển giày phân hủy sinh học</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Đại học Công nghệ Hóa học Bắc Kinh ra mắt lô giày sinh học đầu tiên có thể sử dụng hàng ngày và phân hủy trong điều kiện ủ phân...                           
+                            </div>
+                            <a href="post-detail.html?id=5">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=6"></a>
+                                <img src="image/baiviet6.jpg" alt="5 nguyên liệu quen thuộc xử lý mùi hôi giày">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=6">5 nguyên liệu quen thuộc xử lý mùi hôi giày</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Giày đi lâu ngày không chỉ có mùi hôi mà còn sinh ra vi khuẩn gây hại. Tuy nhiên từ những nguyên liệu đơn giản, bạn có thể khắc phục được vấn đề này.
+                            </div>
+                            <a href="post-detail.html?id=6">Chi tiết</a>
+                    </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=7"></a>
+                                <img src="image/baiviet7.jpg" alt="Cách chọn giày chạy bộ">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=7">Cách chọn giày chạy bộ</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Khi chọn giày, bên cạnh vẻ ngoài bắt mắt, bạn nên chú ý các tính năng của giày để phù hợp với mục tiêu chạy, địa hình, đặc điểm chân...                            
+                            </div>
+                            <a href="post-detail.html?id=7">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=8"></a>
+                                <img src="image/baiviet8.jpg" alt="Adidas sắp đóng cửa nhà máy sản xuất bằng robot">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=8">Adidas sắp đóng cửa nhà máy sản xuất bằng robot</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Các nhà máy bằng robot của Adidas kém linh hoạt và đắt đỏ hơn so với việc thuê đối tác Trung Quốc và Việt Nam gia công...                            
+                            </div>
+                            <a href="post-detail.html?id=8">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=9"></a>
+                                <img src="image/baiviet9.jpg" alt="Chọn giày phối cùng quần short nam">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=9">Chọn giày phối cùng quần short nam</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Giày lười, giày boot phối cùng quần short kaki; giày thể thao hợp với short chất liệu jeans và thun....                            
+                            </div>
+                            <a href="post-detail.html?id=9">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=10"></a>
+                                <img src="image/baiviet10.jpg" alt="Bí quyết để có đôi chân khỏe mạnh cho mọi lứa tuổi">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=10">Bí quyết để có đôi chân khỏe mạnh cho mọi lứa tuổi</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Loại giày dép hoặc đế lót giày có chức năng nâng đỡ vòm chân theo tiêu chuẩn y khoa có thể phòng ngừa mọi tổn hại....                            
+                            </div>
+                            <a href="post-detail.html?id=10">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=11"></a>
+                                <img src="image/baiviet11.jpg" alt="Nike chật vật tìm lại phong độ">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=11">Nike chật vật tìm lại phong độ</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Vẫn dẫn đầu thị phần nhưng Nike đang sa sút vì thiếu đổi mới, rạn nứt với nhà bán lẻ và cạnh tranh gay gắt từ các đối thủ....
+                            </div>
+                            <a href="post-detail.html?id=11">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=12"></a>
+                                <img src="image/baiviet12.jpg" alt="Tuyệt chiêu giặt giày không tốn sức">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=12">Tuyệt chiêu giặt giày không tốn sức</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Giặt giày trong máy giặt được xem như cuộc cách mạng giải phóng sức lao động, giữ cho đôi giày luôn sạch sẽ và sẵn sàng để mang bất cứ lúc nào...                           
+                            </div>
+                            <a href="post-detail.html?id=12">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=13"></a>
+                                <img src="image/baiviet13.jpg" alt="Dép Adidas giảm gần nửa giá còn từ 369.000 đồng">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=13">Dép Adidas giảm gần nửa giá còn từ 369.000 đồng</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Thương hiệu Adidas sở hữu các dòng sản phẩm giày dép, quần áo mang phong cách thể thao, làm từ những chất liệu tốt, thiết kế tỉ mỉ để mang tới cho người sử dụng cảm giác thoải mái. Đặc biệt, dòng sản phẩm dép của hãng được đúc nguyên khối không sử dụng keo dán, chất liệu cao cấp, thoáng khí cả mặt trong và mặt ngoài được nhiều khách hàng ưa chuộng...                            
+                            </div>
+                            <a href="post-detail.html?id=13">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=14"></a>
+                                <img src="image/baiviet14.jpg" alt="Làm thế nào để giày trắng luôn như mới?">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=14">Làm thế nào để giày trắng luôn như mới?</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Giữ cho đôi giày màu trắng của bạn luôn đẹp như mới là một thách thức, vì đôi giày màu này rất dễ lấm bẩn, bám bụi....                            
+                            </div>
+                            <a href="post-detail.html?id=14">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=15"></a>
+                                <img src="image/baiviet15.jpg" alt="Chàng trai sở hữu 800 đôi giày thể thao">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=15">Chàng trai sở hữu 800 đôi giày thể thao</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Ám ảnh giày thể thao từ năm 12 tuổi, đến nay sau 18 năm Morgan Weekes có bộ sưu tập 800 đôi, trị giá hàng trăm nghìn bảng....                            
+                            </div>
+                            <a href="post-detail.html?id=15">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=16"></a>
+                                <img src="image/baiviet16.jpg" alt="Chọn giày chạy phù hợp tránh chấn thương">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=16">Chọn giày chạy phù hợp tránh chấn thương</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Runner nên lựa chọn giày chất lượng, độ đàn hồi cao, rộng hơn cỡ chân thông thường để giảm những chấn thương khi chạy ở cường độ cao.                            
+                            </div>
+                            <a href="post-detail.html?id=16">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=17"></a>
+                                <img src="image/baiviet17.jpg" alt="Giày Nike tiếp sức những đôi chân chạy">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=17">Giày Nike tiếp sức những đôi chân chạy</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Dòng Nike Air Zoom Tempo NEXT% có thiết kế đặc biệt phục vụ luyện tập hàng ngày, thích hợp với runner muốn chạy bứt tốc, phá kỷ lục chính mình....                            
+                            </div>
+                            <a href="post-detail.html?id=17">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=18"></a>
+                                <img src="image/baiviet18.jpg" alt="Biến tấu phong cách với sneakers trắng">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=18">Biến tấu phong cách với sneakers trắng</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Loạt giày thể thao Reebok, Nike, Adidas... giúp phái mạnh biến tấu với mọi phong cách thời trang...                            
+                            </div>
+                            <a href="post-detail.html?id=18">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=19"></a>
+                                <img src="image/baiviet19.jpg" alt="Các lưu ý trước khi mua giày chạy">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=19">Các lưu ý trước khi mua giày chạy</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Tìm hiểu cấu trúc lòng bàn chân của mình và chọn mẫu giày phù hợp, lưu ý một số mẹo khi thử giày… giúp runner tìm được sản phẩm tối ưu...                            
+                            </div>
+                            <a href="post-detail.html?id=19">Chi tiết</a>
+                        </div>
+                    </div>
+                    <div class="blog-post">
+                        <div class="post-image">
+                            <a href="post-detail.html?id=20"></a>
+                                <img src="image/baiviet20.jpg" alt="Phụ kiện cần thiết cho người chơi bóng rổ">
+                            </a>
+                            <div class="post-date">25/03/2025</div>
+                        </div>
+                        <div class="post-content">
+                            <h2 class="post-title">
+                                <a href="post-detail.html?id=20">Phụ kiện cần thiết cho người chơi bóng rổ</a>
+                            </h2>
+                            <div class="post-excerpt">
+                                Áo không tay, tất thể thao, sneakers... cần thiết với người chơi bóng rổ...                            
+                            </div>
+                        </div>
+                    </div>
+                <div class="blog-pagination">
+                    <ul id="pagination-container" class="pagination-list">
+                        <li class="active"><a href="#">1</a></li>
+                        <li><a href="#">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">4</a></li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+            <div class="sidebar-widget recent-posts">
+                <h3 class="widget-title">Bài viết mới nhất</h3>
+                <div class="recent-post-items">
+                    <div class="recent-post-item">
+                        <div class="post-thumb">
+                            <a href="post-detail.html?id=3"></a>
+                            <img src="image/baiviet3.jpg" alt="Nike - hãng giày ra đời từ bài luận trong trường đại học">
+                        </a>
+                        </div>
+                        <div class="post-info">
+                            <h4 class="post-title"><a href="post-detail.html?id=3">Nike - hãng giày ra đời từ bài luận trong trường đại học</a>
+                            </h4>
+                            <span class="post-date">28/05/2024</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="post-thumb">
+                            <a href="post-detail.html?id=15"></a>
+                            <img src="image/baiviet15.jpg" alt="Chàng trai sở hữu 800 đôi giày thể thao">
+                        </a>
+                        </div>
+                        <div class="post-info">
+                            <h4 class="post-title"><a href="post-detail.html?id=15">Chàng trai sở hữu 800 đôi giày thể thao</a></h4>
+                            <span class="post-date">25/03/2025</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-post-item">
+                        <div class="post-thumb">
+                            <a href="post-detail.html?id=5"></a>
+                            <img src="image/baiviet5.jpg" alt="Trung Quốc phát triển giày phân hủy sinh học">
+                            </a>
+                        </div>
+                        <div class="post-info">
+                            <h4 class="post-title"><a href="post-detail.html?id=5">Trung Quốc phát triển giày phân hủy sinh học</a></h4>
+                            <span class="post-date">25/03/2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-widget tags">
+                    <h3 class="widget-title">Từ khóa phổ biến</h3>
+                    <div class="tag-cloud">
+                        <a href="#">Giày chạy bộ</a>
+                        <a href="#">Sneaker</a>
+                        <a href="#">Nike</a>
+                        <a href="#">Nike Air Force 1</a>
+                        <a href="#">Nike Jordan 1</a>
+                        <a href="#">Adidas</a>
+                        <a href="#">Biti's</a>
+                        <a href="#">New Balance</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container1">
+              <div class="row">
+                <div class="footer-col">
+                  <h4>Thông tin liên hệ</h4>
+                  <p>
+                    Sneaker Sportware là nhà phân phối các sản phẩm giày thể thao,
+                    thời trang của các hãng nổi tiếng
+                  </p>
+                </div>
+                <div class="footer-col">
+                  <h4>CONTACT US</h4>
+                  <p>
+                    <i class="fas fa-map-marker-alt"></i> Khu 7, xã Thanh Uyên, huyện
+                    Tam Nông, tỉnh Phú Thọ
+                  </p>
+                  <p><i class="fas fa-phone-alt"></i> Phone: 0367495771</p>
+                  <p>
+                    <i class="fas fa-envelope"></i> Email: quangtupham2k4@gmail.com
+                  </p>
+                  <p>
+                    <i class="fas fa-shopping-cart"></i> Shopee:
+                    shopee.vn/sneakersportware
+                  </p>
+                </div>
+                <div class="footer-col">
+                  <h4>GET SOCIAL</h4>
+                  <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=100046952413826"
+                      ><i class="fab fa-facebook fa-lg" style="color: #0e54cd"></i
+                    ></a>
+                    <a href="https://www.youtube.com/@hagiayen5644"
+                      ><i class="fab fa-youtube fa-lg" style="color: #e40c0c"></i
+                    ></a>
+                    <a href=""
+                      ><i class="fab fa-linkedin fa-lg" style="color: #0951ce"></i
+                    ></a>
+                    <a href=""><i class="fab fa-instagram fa-lg"></i></a>
+                  </div>
+                  <h4>Thanh toán</h4>
+                  <div class="pay">
+                    <a href="#"
+                      ><i class="fab fa-cc-paypal fa-lg" style="color: #74c0fc"></i
+                    ></a>
+                    <a href="#"
+                      ><i class="fab fa-cc-visa fa-lg" style="color: #74c0fc"></i
+                    ></a>
+                    <a href="#"><i class="fab fa-apple-pay fa-lg"></i></a>
+                    <a href="#"
+                      ><i class="fab fa-cc-discover fa-lg" style="color: #74c0fc"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </footer>
+    </main>
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+        <i class="fal fa-arrow-to-top"></i>
+    </button>
+    <script src="js/posts-database.js"></script>
+    <script src="js/page.js"></script>
+    <script src="js/main3.js"></script>
+    <script>
+        var header = document.getElementById('header');
+        var mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.onclick = function () {
+            var isClose = header.clientHeight === 46;
+            if (isClose) {
+                header.style.height = 'auto';
+            } else {
+                header.style.height = '46px';
+            }
+        }
+    </script>
+      <!--Giỏ hàng-->
+  <script>
+    // OPEN & CLOSE CART
+    const cartIcon = document.querySelector("#header .shopping");
+    const cart = document.querySelector(".cart");
+    const closeCart = document.querySelector("#cart-close");
+
+    cartIcon.addEventListener("click", () => {
+      cart.classList.add("active");
+    });
+
+    closeCart.addEventListener("click", () => {
+      cart.classList.remove("active");
+    });
+
+    // Start when the document is ready
+    if (document.readyState == "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      start();
+    }
+
+    // =============== START ====================
+    function start() {
+      loadCartFromLocalStorage();
+      addEvents();
+    }
+
+    function loadCartFromLocalStorage() {
+      const savedCartItems = localStorage.getItem("cartItems");
+      if (savedCartItems) {
+        itemsAdded = JSON.parse(savedCartItems);
+        itemsAdded.forEach((item) => {
+          let cartBoxElement = CartBoxComponent(
+            item.title,
+            item.price,
+            item.imgSrc,
+            item.color,
+            item.size
+          );
+          let newNode = document.createElement("div");
+          newNode.innerHTML = cartBoxElement;
+          const cartContent = cart.querySelector(".cart-content");
+          cartContent.appendChild(newNode);
+        });
+        update();
+      }
+    }
+
+    // ============= UPDATE & RERENDER ===========
+    function update() {
+      addEvents();
+      updateTotal();
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+    }
+
+    // =============== ADD EVENTS ===============
+    function addEvents() {
+      // Remove items from cart
+      let cartRemove_btns = document.querySelectorAll(".cart-remove");
+      console.log(cartRemove_btns);
+      cartRemove_btns.forEach((btn) => {
+        btn.addEventListener("click", handle_removeCartItem);
+      });
+
+      // Change item quantity
+      let cartQuantity_inputs = document.querySelectorAll(".cart-quantity");
+      cartQuantity_inputs.forEach((input) => {
+        input.addEventListener("change", handle_changeItemQuantity);
+      });
+
+      // Add item to cart
+      let addCart_btns = document.querySelectorAll(".add-cart");
+      addCart_btns.forEach((btn) => {
+        btn.addEventListener("click", handle_addCartItem);
+      });
+      // Select color and size
+      let colorButtons = document.querySelectorAll(".color-item button");
+      colorButtons.forEach((btn) => {
+        btn.addEventListener("click", handle_selectColor);
+      });
+
+      let sizeButtons = document.querySelectorAll(".size-item button");
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", handle_selectSize);
+      });
+
+      // Buy Order
+      const buy_btn = document.querySelector(".btn-buy");
+      buy_btn.addEventListener("click", handle_buyOrder);
+    }
+
+    // ============= HANDLE EVENTS FUNCTIONS =============
+    let itemsAdded = [];
+    let selectedColor = null;
+    let selectedSize = null;
+    let selectedImage = null;
+
+    function handle_selectColor() {
+      selectedColor = this.getAttribute("data-color");
+      selectedImage = this.getAttribute("data-image"); // Set the selected image URL
+      document.querySelectorAll(".color-item button").forEach((btn) => {
+        btn.classList.remove("selected");
+      });
+      this.classList.add("selected");
+    }
+
+    function handle_selectSize() {
+      selectedSize = this.innerHTML;
+      document.querySelectorAll(".size-item button").forEach((btn) => {
+        btn.classList.remove("focused");
+      });
+      this.classList.add("focused");
+    }
+
+    function handle_addCartItem() {
+      let product = this.closest(".muahang");
+      let title = product.querySelector(".product-title").innerHTML;
+      let price = product.querySelector(".product-money").innerHTML;
+      let imgSrc = document.querySelector(
+        ".slideshow-container .product-img"
+      ).src;
+
+      // Lấy màu sắc và size đã chọn
+      let selectedColor =
+        document.querySelector(".color-button.active")?.innerText || "Không có";
+      let selectedSize =
+        document.querySelector(".size-button.active")?.innerText || "Không có";
+
+      if (!selectedColor || !selectedSize) {
+        alert(
+          "Vui lòng chọn màu sắc và kích thước trước khi thêm vào giỏ hàng."
+        );
+        return;
+      }
+
+      let newToAdd = {
+        title,
+        price,
+        imgSrc,
+        color: selectedColor,
+        size: selectedSize,
+      };
+
+      // Kiểm tra xem sản phẩm đã tồn tại trong giỏ hàng chưa
+      if (
+        itemsAdded.find(
+          (el) =>
+            el.title === newToAdd.title &&
+            el.color === newToAdd.color &&
+            el.size === newToAdd.size
+        )
+      ) {
+        alert("Sản phẩm này đã có trong giỏ hàng!");
+        return;
+      }
+
+      itemsAdded.push(newToAdd);
+
+      // Lưu vào localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      // Thêm sản phẩm vào giỏ hàng
+      let cartBoxElement = CartBoxComponent(
+        title,
+        price,
+        imgSrc,
+        selectedColor,
+        selectedSize
+      );
+      let newNode = document.createElement("div");
+      newNode.innerHTML = cartBoxElement;
+      const cartContent = cart.querySelector(".cart-content");
+      cartContent.appendChild(newNode);
+
+      update();
+    }
+
+    function handle_removeCartItem() {
+      this.parentElement.remove();
+      itemsAdded = itemsAdded.filter(
+        (el) =>
+          el.title !=
+          this.parentElement.querySelector(".cart-product-title").innerHTML
+      );
+
+      // Save to localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      update();
+    }
+
+    function handle_changeItemQuantity() {
+      if (isNaN(this.value) || this.value < 1) {
+        this.value = 1;
+      }
+      this.value = Math.floor(this.value); // to keep it integer
+
+      update();
+    }
+
+    function handle_buyOrder() {
+      if (itemsAdded.length <= 0) {
+        alert(
+          "Đơn hàng của bạn chưa có sản phẩm nào! \nVui lòng chọn sản phẩm trước."
+        );
+        return;
+      }
+
+      // Lưu thông tin giỏ hàng vào localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      // Chuyển hướng đến trang thanh toán
+      window.location.href = "thanhtoan.html";
+    }
+
+    // =========== UPDATE & RERENDER FUNCTIONS =========
+    function updateTotal() {
+      let cartBoxes = document.querySelectorAll(".cart-box");
+      const totalElement = document.querySelector(".total-price");
+      let total = 0;
+
+      cartBoxes.forEach((cartBox) => {
+        let priceElement = cartBox.querySelector(".cart-price").innerHTML;
+        // Lọc giá tiền từ chuỗi
+        let price = parseFloat(priceElement.replace(/[^\d]/g, "")); // Loại bỏ các ký tự không phải số
+        let quantity = cartBox.querySelector(".cart-quantity").value;
+
+        // Tính tổng tiền
+        total += price * quantity;
+      });
+
+      // Cập nhật tổng tiền
+      totalElement.innerHTML = total.toLocaleString("vi-VN", {
+        style: "currency",
+        currency: "VND",
+      });
+    }
+    // ============= HTML COMPONENTS =============
+    function CartBoxComponent(title, price, imgSrc, color, size) {
+      return `
+    <div class="cart-box">
+        <img src="${imgSrc}" alt="" class="cart-img">
+        <div class="detail-box">
+            <div class="cart-product-title">${title}</div>
+            <div class="cart-price">Giá: ${price}</div>
+            <div class="cart-color">Màu: ${color}</div>
+            <div class="cart-size">Size giày: ${size}</div>
+            <div class="cart-quantity-group">
+                <span>Số lượng:</span>
+                <input type="number" value="1" class="cart-quantity">
+            </div>
+        </div>
+        <!-- REMOVE CART  -->
+        <i class="fas fa-trash alt cart-remove"></i>
+    </div>`;
+    }
+  </script>
+  <!--Scroll-to-top-->
+  <script>
+    let mybutton = document.getElementById("myBtn");
+
+    window.addEventListener("scroll", function () {
+      if (document.documentElement.scrollTop > 200) {
+        mybutton.classList.add("show");
+        mybutton.classList.remove("hide");
+      } else {
+        //127.0.0.1:3000/trangchu.html
+        http: mybutton.classList.add("hide");
+        setTimeout(() => {
+          mybutton.classList.remove("show");
+        }, 300); // Ẩn sau khi hiệu ứng hoàn thành
+      }
+    });
+
+    // Cuộn lên với hiệu ứng mượt
+    function topFunction() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+  <script>
+    // Kiểm tra đăng nhập khi trang tải
+  document.addEventListener('DOMContentLoaded', function () {
+    const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+    const userAvatar = document.getElementById('user-avatar');
+    const userIcon = document.getElementById('user-icon');
+    const userMenu = document.getElementById('user-menu');
+    const user = document.querySelector('.user');
+
+    // Hiển thị menu khi hover
+    user.addEventListener('mouseenter', function () {
+      userMenu.style.display = 'block';
+    });
+
+    user.addEventListener('mouseleave', function () {
+      userMenu.style.display = 'none';
+    });
+
+    // Kiểm tra trạng thái đăng nhập
+    if (isLoggedIn === 'true') {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user) {
+        // Hiển thị thông tin người dùng
+        document.getElementById('user-info').style.display = 'block';
+        document.getElementById('username-display').textContent = user.fullname || user.email;
+
+        // Hiển thị avatar hoặc icon
+        if (user.avatar && user.avatar !== 'image/default-avatar.jpg') {
+          userAvatar.src = user.avatar;
+          userAvatar.style.display = 'block';
+          userIcon.style.display = 'none';
+        } else {
+          userIcon.classList.add('fa-user-check');
+        }
+      }
+    }
+  });
+
+  // Hàm đăng xuất
+  function logout() {
+    localStorage.removeItem('isUserLoggedIn');
+    localStorage.removeItem('currentUser');
+    window.location.href = "trangchu.html";
+  }
+
+  // Xử lý menu ẩn trên mobile
+  var header = document.getElementById('header');
+  var mobileMenu = document.getElementById('mobile-menu');
+  mobileMenu.onclick = function () {
+    var isClose = header.clientHeight === 46;
+    if (isClose) {
+      header.style.height = 'auto';
+    } else {
+      header.style.height = '46px';
+    }
+  };
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đơn hàng của tôi</title>
+  <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link
+    href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+  />
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.js"
+    integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"
+  ></script>
+  <header>
+    <img src="./image/banner.png" style="width: 100%; height: auto" />
+  </header>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .order-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #f2f2f2;
+      text-align: left;
+    }
+    td img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+    }
+    .status-pending { color: orange; font-weight: bold; }
+    .status-processing { color: #2196F3; font-weight: bold; }
+    .status-shipped { color: purple; font-weight: bold; }
+    .status-completed { color: green; font-weight: bold; }
+    .status-cancelled { color: red; font-weight: bold; }
+    .note {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+   <!-- Thêm div thông tin user -->
+   <div id="user-info" style="position: fixed; top: 10px; right: 80px; color: white; z-index: 1000; display: none;">
+    <span id="username-display"></span>
+    <a href="#" onclick="logout()" style="color: white; margin-left: 10px;">Đăng xuất</a>
+  </div>
+  <div id="main">
+    <div id="header">
+      <ul id="nav">
+        <li><a href="trangchu.html">Trang chủ</a></li>
+        <li><a href="gioithieu.html">Giới thiệu</a></li>
+        <li><a href="sanpham.html">Sản phẩm</a></li>
+        <li><a href="tintuc.html">Tin tức</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+      <div id="mobile-menu" class="mobile-menu-btn">
+        <i
+          class="fal fa-bars fa-lg"
+          style="color: white; font-size: 20px; line-height: 46px"
+        ></i>
+      </div>
+      <form id="search-box" onsubmit="return false;">
+        <input type="text" id="search-text" placeholder="Tìm kiếm" required />
+        <button id="search-icon" onclick="performSearch()">
+            <i class="far fa-search fa-lg" style="color: white"></i>
+        </button>
+    </form>
+      <!-- Thay thế phần user icon hiện tại bằng đoạn code này -->
+      <div class="user" id="user-container">
+        <a href="dangnhap.html" id="user-link">
+          <img id="user-avatar" src="image/default-avatar.jpg" style="display: none;" />
+          <i id="user-icon" class="fal fa-user fa-lg" style="color: white; font-size: 20px; line-height: 46px;"></i>
+        </a>
+        <div class="user-menu" id="user-menu">
+          <ul>
+            <li><a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a></li>
+            <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+            <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="shopping">
+        <a href="#"
+          ><i
+            class="fal fa-shopping-cart fa-lg"
+            style="color: white; font-size: 20px; line-height: 46px"
+          ></i
+        ></a>
+      </div>
+    </div>
+  </div>
+  <!-- Giỏ hàng -->
+  <div class="cart">
+    <h2 class="cart-title">Giỏ Hàng</h2>
+
+    <!-- Chi tiết sản phẩm  -->
+    <div class="cart-content"></div>
+
+    <!-- Tổng tiền   -->
+    <div class="total">
+      <div class="total-title">Tổng</div>
+      <div class="total-price">0đ</div>
+    </div>
+    <!-- Button Mua ngay  -->
+    <button
+      type="button"
+      class="btn-buy"
+      onclick="window.location.href='thanhtoan.html'"
+    >
+      Mua ngay
+    </button>
+    <!-- Đóng giỏ hàng  -->
+    <i class="fal fa-times fa-xs" id="cart-close"></i>
+  </div>
+  <div id="slide">
+    <img src="image/anh1.jpg" id="hinh" />
+    <i class="fas fa-chevron-left nav prev" onclick="prev()"></i>
+    <i class="fas fa-chevron-right nav next" onclick="next()"></i>
+  </div>
+  <!-- slideshow -->
+  <script>
+    var arr_hinh = [
+      "image/anh1.jpg",
+      "image/anh2.jpg",
+      "image/anh3.jpg",
+      "image/anh4.jpg",
+    ];
+    var index = 0;
+    function prev() {
+      index--;
+      if (index < 0) index = arr_hinh.length - 1;
+      document.getElementById("hinh").src = arr_hinh[index];
+    }
+
+    function next() {
+      index++;
+      if (index >= arr_hinh.length) index = 0;
+      document.getElementById("hinh").src = arr_hinh[index];
+    }
+
+    // Tự động chạy slideshow
+    setInterval(next, 3000); // Chuyển ảnh sau mỗi 3 giây
+  </script>
+  <h2>Đơn hàng của tôi</h2>
+  <div class="order-container" id="order-list"></div>
+
+  <script>
+    function getStatusText(status) {
+      const texts = {
+        pending: 'Chờ xử lý',
+        processing: 'Đang xử lý',
+        shipped: 'Đang giao',
+        completed: 'Hoàn thành',
+        cancelled: 'Đã hủy'
+      };
+      return texts[status] || status;
+    }
+
+    function renderOrders() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const container = document.getElementById('order-list');
+
+    if (!user) {
+        container.innerHTML = '<p class="note">Vui lòng đăng nhập để xem đơn hàng của bạn.</p>';
+        return;
+    }
+
+    const userOrders = orders.filter(order => order.email === user.email);
+    if (userOrders.length === 0) {
+        container.innerHTML = '<p class="note">Bạn chưa có đơn hàng nào.</p>';
+        return;
+    }
+
+    userOrders.sort((a, b) => b.id - a.id); // Mới nhất lên đầu
+
+    container.innerHTML = ''; // Xóa nội dung cũ
+    userOrders.forEach(order => {
+        const date = new Date(order.date).toLocaleDateString('vi-VN');
+        const rows = order.items.map(item => `
+          <tr>
+            <td><img src="${item.imgSrc}" alt="Ảnh"></td>
+            <td>${item.title}</td>
+            <td>${item.color}</td>
+            <td>${item.size}</td>
+            <td>${item.quantity || 1}</td>
+            <td>${item.price}</td>
+          </tr>
+        `).join('');
+
+        const table = document.createElement('table');
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th colspan="6">Mã đơn: <strong>#${order.id}</strong> | Ngày: ${date}</th>
+            </tr>
+            <tr>
+              <th colspan="3">Trạng thái: <span class="status-${order.status}">${getStatusText(order.status)}</span></th>
+              <th colspan="3">Thanh toán: ${order.paymentMethod}</th>
+            </tr>
+            <tr>
+              <th>Ảnh</th>
+              <th>Sản phẩm</th>
+              <th>Màu</th>
+              <th>Size</th>
+              <th>Số lượng</th>
+              <th>Đơn giá</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5" style="text-align: right;"><strong>Tổng cộng:</strong></td>
+              <td><strong>${order.total.toLocaleString('vi-VN', {style:'currency', currency:'VND'})}</strong></td>
+            </tr>
+            <tr>
+              <td colspan="6"><strong>Giao đến:</strong> ${order.address}</td>
+            </tr>
+          </tfoot>
+        `;
+        container.appendChild(table);
+    });
+}
+
+    document.addEventListener('DOMContentLoaded', renderOrders);
+  </script>
+ <script>
+  // Kiểm tra đăng nhập khi trang tải
+  document.addEventListener('DOMContentLoaded', function () {
+    const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+    const userAvatar = document.getElementById('user-avatar');
+    const userIcon = document.getElementById('user-icon');
+    const userMenu = document.getElementById('user-menu');
+    const user = document.querySelector('.user');
+
+    // Hiển thị menu khi hover
+    user.addEventListener('mouseenter', function () {
+      userMenu.style.display = 'block';
+    });
+
+    user.addEventListener('mouseleave', function () {
+      userMenu.style.display = 'none';
+    });
+
+    // Kiểm tra trạng thái đăng nhập
+    if (isLoggedIn === 'true') {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user) {
+        // Hiển thị thông tin người dùng
+        document.getElementById('user-info').style.display = 'block';
+        document.getElementById('username-display').textContent = user.fullname || user.email;
+
+        // Hiển thị avatar hoặc icon
+        if (user.avatar && user.avatar !== 'image/default-avatar.jpg') {
+          userAvatar.src = user.avatar;
+          userAvatar.style.display = 'block';
+          userIcon.style.display = 'none';
+        } else {
+          userIcon.classList.add('fa-user-check');
+        }
+      }
+    }
+  });
+
+  // Hàm đăng xuất
+  function logout() {
+    localStorage.removeItem('isUserLoggedIn');
+    localStorage.removeItem('currentUser');
+    window.location.href = "trangchu.html";
+  }
+
+  // Xử lý menu ẩn trên mobile
+  var header = document.getElementById('header');
+  var mobileMenu = document.getElementById('mobile-menu');
+  mobileMenu.onclick = function () {
+    var isClose = header.clientHeight === 46;
+    if (isClose) {
+      header.style.height = 'auto';
+    } else {
+      header.style.height = '46px';
+    }
+  };
+</script>
+</body>
+</html>

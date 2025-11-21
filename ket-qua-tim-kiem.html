@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kết quả tìm kiếm | Sneaker</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <header>
+        <img src="./image/banner.png" style="width: 100%; height: auto" />
+    </header>
+    <style>
+        .search-header {
+            padding: 20px;
+            text-align: center;
+            background-color: #f8f8f8;
+            border-bottom: 1px solid #eee;
+        }
+        .search-results {
+            padding: 20px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Thêm div thông tin user -->
+    <div id="user-info" style="position: fixed; top: 10px; right: 80px; color: white; z-index: 1000; display: none;">
+        <span id="username-display"></span>
+        <a href="#" onclick="logout()" style="color: white; margin-left: 10px;">Đăng xuất</a>
+      </div>
+      <!-- Menu -->
+      <div id="main">
+        <div id="header">
+          <ul id="nav">
+            <li><a href="trangchu.html">Trang chủ</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+          </ul>
+          <div id="mobile-menu" class="mobile-menu-btn">
+            <i
+              class="fal fa-bars fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i>
+          </div>
+          <form id="search-box" onsubmit="return false;">
+            <input type="text" id="search-text" placeholder="Tìm kiếm" required />
+            <button id="search-icon" onclick="performSearch()">
+                <i class="far fa-search fa-lg" style="color: white"></i>
+            </button>
+        </form>
+          <!-- Thay thế phần user icon hiện tại bằng đoạn code này -->
+          <div class="user" id="user-container">
+            <a href="dangnhap.html" id="user-link">
+              <img id="user-avatar" src="image/default-avatar.jpg" style="display: none;" />
+              <i id="user-icon" class="fal fa-user fa-lg" style="color: white; font-size: 20px; line-height: 46px;"></i>
+            </a>
+            <div class="user-menu" id="user-menu">
+              <ul>
+                <li><a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a></li>
+                <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+                <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="shopping">
+            <a href="#"
+              ><i
+                class="fal fa-shopping-cart fa-lg"
+                style="color: white; font-size: 20px; line-height: 46px"
+              ></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <!-- Giỏ hàng -->
+      <div class="cart">
+        <h2 class="cart-title">Giỏ Hàng</h2>
+  
+        <!-- Chi tiết sản phẩm  -->
+        <div class="cart-content"></div>
+  
+        <!-- Tổng tiền   -->
+        <div class="total">
+          <div class="total-title">Tổng</div>
+          <div class="total-price">0đ</div>
+        </div>
+        <!-- Button Mua ngay  -->
+        <button
+          type="button"
+          class="btn-buy"
+          onclick="window.location.href='thanhtoan.html'"
+        >
+          Mua ngay
+        </button>
+        <!-- Đóng giỏ hàng  -->
+        <i class="fal fa-times fa-xs" id="cart-close"></i>
+      </div>
+      <div id="slide">
+        <img src="image/anh1.jpg" id="hinh" />
+        <i class="fas fa-chevron-left nav prev" onclick="prev()"></i>
+        <i class="fas fa-chevron-right nav next" onclick="next()"></i>
+      </div>
+      <!-- slideshow -->
+      <script>
+        var arr_hinh = [
+          "image/anh1.jpg",
+          "image/anh2.jpg",
+          "image/anh3.jpg",
+          "image/anh4.jpg",
+        ];
+        var index = 0;
+        function prev() {
+          index--;
+          if (index < 0) index = arr_hinh.length - 1;
+          document.getElementById("hinh").src = arr_hinh[index];
+        }
+  
+        function next() {
+          index++;
+          if (index >= arr_hinh.length) index = 0;
+          document.getElementById("hinh").src = arr_hinh[index];
+        }
+  
+        // Tự động chạy slideshow
+        setInterval(next, 3000); // Chuyển ảnh sau mỗi 3 giây
+      </script>
+    <div class="search-header">
+        <h1 id="search-result-title">Kết quả tìm kiếm</h1>
+    </div>
+
+    <div class="search-results">
+        <ul class="products" id="search-results-container">
+            <!-- Kết quả tìm kiếm sẽ được hiển thị ở đây -->
+        </ul>
+    </div>
+
+    <footer class="footer">
+        <!-- Footer giống các trang khác -->
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+    <script src="js/search-results.js"></script>
+    <script>
+        // Xử lý sự kiện tìm kiếm với Debounce
+        let searchTimeout;
+        document.getElementById('search-text').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const newKeyword = e.target.value.trim();
+                if (newKeyword.length >= 2 || newKeyword.length === 0) {
+                    window.location.href = `ket-qua-tim-kiem.html?q=${encodeURIComponent(newKeyword)}`;
+                }
+            }, 300);
+        });
+
+        // Xử lý submit form
+        document.getElementById('search-box').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newKeyword = document.getElementById('search-text').value.trim();
+            window.location.href = `ket-qua-tim-kiem.html?q=${encodeURIComponent(newKeyword)}`;
+        });
+
+        // Mobile menu
+        var header = document.getElementById("header");
+        var mobileMenu = document.getElementById("mobile-menu");
+        mobileMenu.onclick = function() {
+            var isClose = header.clientHeight === 46;
+            if (isClose) {
+                header.style.height = "auto";
+            } else {
+                header.style.height = "46px";
+            }
+        };
+    </script>
+    <script>
+        // Kiểm tra đăng nhập khi trang tải
+document.addEventListener('DOMContentLoaded', function() {
+    const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+    const userAvatar = document.getElementById('user-avatar');
+    const userIcon = document.getElementById('user-icon');
+    const userMenu = document.getElementById('user-menu');
+    const user = document.querySelector('.user');
+
+    user.addEventListener('mouseenter', function () {
+      userMenu.style.display = 'block';
+    });
+
+    user.addEventListener('mouseleave', function () {
+      userMenu.style.display = 'none';
+    });
+    if (isLoggedIn === 'true') {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user) {
+            // Hiển thị tên và nút đăng xuất
+            document.getElementById('user-info').style.display = 'block';
+            document.getElementById('username-display').textContent = user.fullname || user.email;
+
+            // Hiển thị avatar hoặc icon
+            if (user.avatar && user.avatar !== 'image/default-avatar.jpg') {
+                userAvatar.src = user.avatar;
+                userAvatar.style.display = 'block';
+                userIcon.style.display = 'none';
+            } else {
+                userIcon.classList.add('fa-user-check');
+            }
+        }
+    }
+});
+
+// Hàm đăng xuất
+function logout() {
+    localStorage.removeItem('isUserLoggedIn');
+    localStorage.removeItem('currentUser');
+    window.location.href = "trangchu.html";
+}
+document.addEventListener('DOMContentLoaded', function () {
+  const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+  const userAvatar = document.getElementById('user-avatar');
+  const userIcon = document.getElementById('user-icon');
+
+  if (isLoggedIn === 'true') {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (user) {
+      // Hiển thị avatar hoặc icon
+      if (user.avatar && user.avatar !== 'image/default-avatar.jpg') {
+        userAvatar.src = user.avatar;
+        userAvatar.style.display = 'block';
+        userIcon.style.display = 'none';
+      } else {
+        userIcon.classList.add('fa-user-check');
+      }
+    }
+  }
+});
+    </script>
+    <!-- Giỏ hàng -->
+    <script>
+        // OPEN & CLOSE CART
+    const cartIcon = document.querySelector("#header .shopping");
+    const cart = document.querySelector(".cart");
+    const closeCart = document.querySelector("#cart-close");
+
+    cartIcon.addEventListener("click", () => {
+      cart.classList.add("active");
+    });
+
+    closeCart.addEventListener("click", () => {
+      cart.classList.remove("active");
+    });
+
+    // Start when the document is ready
+    if (document.readyState == "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      start();
+    }
+
+    // =============== START ====================
+    function start() {
+      loadCartFromLocalStorage();
+      addEvents();
+    }
+
+    function loadCartFromLocalStorage() {
+      const savedCartItems = localStorage.getItem("cartItems");
+      if (savedCartItems) {
+        itemsAdded = JSON.parse(savedCartItems);
+        itemsAdded.forEach((item) => {
+          let cartBoxElement = CartBoxComponent(
+            item.title,
+            item.price,
+            item.imgSrc,
+            item.color,
+            item.size
+          );
+          let newNode = document.createElement("div");
+          newNode.innerHTML = cartBoxElement;
+          const cartContent = cart.querySelector(".cart-content");
+          cartContent.appendChild(newNode);
+        });
+        update();
+      }
+    }
+
+    // ============= UPDATE & RERENDER ===========
+    function update() {
+      addEvents();
+      updateTotal();
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+    }
+
+    // =============== ADD EVENTS ===============
+    function addEvents() {
+      // Remove items from cart
+      let cartRemove_btns = document.querySelectorAll(".cart-remove");
+      console.log(cartRemove_btns);
+      cartRemove_btns.forEach((btn) => {
+        btn.addEventListener("click", handle_removeCartItem);
+      });
+
+      // Change item quantity
+      let cartQuantity_inputs = document.querySelectorAll(".cart-quantity");
+      cartQuantity_inputs.forEach((input) => {
+        input.addEventListener("change", handle_changeItemQuantity);
+      });
+
+      // Add item to cart
+      let addCart_btns = document.querySelectorAll(".add-cart");
+      addCart_btns.forEach((btn) => {
+        btn.addEventListener("click", handle_addCartItem);
+      });
+      // Select color and size
+      let colorButtons = document.querySelectorAll(".color-item button");
+      colorButtons.forEach((btn) => {
+        btn.addEventListener("click", handle_selectColor);
+      });
+
+      let sizeButtons = document.querySelectorAll(".size-item button");
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", handle_selectSize);
+      });
+
+      // Buy Order
+      const buy_btn = document.querySelector(".btn-buy");
+      buy_btn.addEventListener("click", handle_buyOrder);
+    }
+
+    // ============= HANDLE EVENTS FUNCTIONS =============
+    let itemsAdded = [];
+    let selectedColor = null;
+    let selectedSize = null;
+    let selectedImage = null;
+
+    function handle_selectColor() {
+      selectedColor = this.getAttribute("data-color");
+      selectedImage = this.getAttribute("data-image"); // Set the selected image URL
+      document.querySelectorAll(".color-item button").forEach((btn) => {
+        btn.classList.remove("selected");
+      });
+      this.classList.add("selected");
+    }
+
+    function handle_selectSize() {
+      selectedSize = this.innerHTML;
+      document.querySelectorAll(".size-item button").forEach((btn) => {
+        btn.classList.remove("focused");
+      });
+      this.classList.add("focused");
+    }
+
+    function handle_addCartItem() {
+      let product = this.closest(".muahang");
+      let title = product.querySelector(".product-title").innerHTML;
+      let price = product.querySelector(".product-money").innerHTML;
+      let imgSrc = document.querySelector(
+        ".slideshow-container .product-img"
+      ).src;
+
+      // Lấy màu sắc và size đã chọn
+      let selectedColor =
+        document.querySelector(".color-button.active")?.innerText || "Không có";
+      let selectedSize =
+        document.querySelector(".size-button.active")?.innerText || "Không có";
+
+      if (!selectedColor || !selectedSize) {
+        alert(
+          "Vui lòng chọn màu sắc và kích thước trước khi thêm vào giỏ hàng."
+        );
+        return;
+      }
+
+      let newToAdd = {
+        title,
+        price,
+        imgSrc,
+        color: selectedColor,
+        size: selectedSize,
+      };
+
+      // Kiểm tra xem sản phẩm đã tồn tại trong giỏ hàng chưa
+      if (
+        itemsAdded.find(
+          (el) =>
+            el.title === newToAdd.title &&
+            el.color === newToAdd.color &&
+            el.size === newToAdd.size
+        )
+      ) {
+        alert("Sản phẩm này đã có trong giỏ hàng!");
+        return;
+      }
+
+      itemsAdded.push(newToAdd);
+
+      // Lưu vào localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      // Thêm sản phẩm vào giỏ hàng
+      let cartBoxElement = CartBoxComponent(
+        title,
+        price,
+        imgSrc,
+        selectedColor,
+        selectedSize
+      );
+      let newNode = document.createElement("div");
+      newNode.innerHTML = cartBoxElement;
+      const cartContent = cart.querySelector(".cart-content");
+      cartContent.appendChild(newNode);
+
+      update();
+    }
+
+    function handle_removeCartItem() {
+      this.parentElement.remove();
+      itemsAdded = itemsAdded.filter(
+        (el) =>
+          el.title !=
+          this.parentElement.querySelector(".cart-product-title").innerHTML
+      );
+
+      // Save to localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      update();
+    }
+
+    function handle_changeItemQuantity() {
+      if (isNaN(this.value) || this.value < 1) {
+        this.value = 1;
+      }
+      this.value = Math.floor(this.value); // to keep it integer
+
+      update();
+    }
+
+    function handle_buyOrder() {
+      if (itemsAdded.length <= 0) {
+        alert(
+          "Đơn hàng của bạn chưa có sản phẩm nào! \nVui lòng chọn sản phẩm trước."
+        );
+        return;
+      }
+
+      // Lưu thông tin giỏ hàng vào localStorage
+      localStorage.setItem("cartItems", JSON.stringify(itemsAdded));
+
+      // Chuyển hướng đến trang thanh toán
+      window.location.href = "thanhtoan.html";
+    }
+
+    // =========== UPDATE & RERENDER FUNCTIONS =========
+    function updateTotal() {
+      let cartBoxes = document.querySelectorAll(".cart-box");
+      const totalElement = document.querySelector(".total-price");
+      let total = 0;
+
+      cartBoxes.forEach((cartBox) => {
+        let priceElement = cartBox.querySelector(".cart-price").innerHTML;
+        // Lọc giá tiền từ chuỗi
+        let price = parseFloat(priceElement.replace(/[^\d]/g, "")); // Loại bỏ các ký tự không phải số
+        let quantity = cartBox.querySelector(".cart-quantity").value;
+
+        // Tính tổng tiền
+        total += price * quantity;
+      });
+
+      // Cập nhật tổng tiền
+      totalElement.innerHTML = total.toLocaleString("vi-VN", {
+        style: "currency",
+        currency: "VND",
+      });
+    }
+    // ============= HTML COMPONENTS =============
+    function CartBoxComponent(title, price, imgSrc, color, size) {
+      return `
+    <div class="cart-box">
+        <img src="${imgSrc}" alt="" class="cart-img">
+        <div class="detail-box">
+            <div class="cart-product-title">${title}</div>
+            <div class="cart-price">Giá: ${price}</div>
+            <div class="cart-color">Màu: ${color}</div>
+            <div class="cart-size">Size giày: ${size}</div>
+            <div class="cart-quantity-group">
+                <span>Số lượng:</span>
+                <input type="number" value="1" class="cart-quantity">
+            </div>
+        </div>
+        <!-- REMOVE CART  -->
+        <i class="fas fa-trash alt cart-remove"></i>
+    </div>`;
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý đơn hàng - Admin</title>
+    <link rel="stylesheet" href="../css/style-admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+    <style>
+      /* Giữ lại các style đặc biệt cho trang orders */
+      .order-filters {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding: 10px;
+        background: #f8f8f8;
+        border-radius: 5px;
+      }
+
+      .order-filters select,
+      .order-filters input {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+
+      .action-btn {
+        padding: 5px 10px;
+        margin: 0 5px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        color: white;
+      }
+
+      .view-btn {
+        background-color: #2196f3;
+      }
+
+      .edit-btn {
+        background-color: #ffc107;
+      }
+
+      .delete-btn {
+        background-color: #f44336;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .pagination a {
+        color: #333;
+        padding: 8px 16px;
+        text-decoration: none;
+        border: 1px solid #ddd;
+        margin: 0 4px;
+      }
+
+      .pagination a.active {
+        background-color: #4caf50;
+        color: white;
+        border: 1px solid #4caf50;
+      }
+
+      .pagination a:hover:not(.active) {
+        background-color: #ddd;
+      }
+
+      @media (max-width: 768px) {
+        .order-filters {
+          flex-direction: column;
+        }
+
+        .order-filters select,
+        .order-filters input {
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <h3>Sneaker Admin</h3>
+          <p>Trang quản trị hệ thống</p>
+        </div>
+
+        <ul class="admin-menu">
+          <li>
+            <a href="admin-dashboard.html"
+              ><i class="fas fa-tachometer-alt"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="admin-product.html"
+              ><i class="fas fa-shoe-prints"></i> Sản phẩm</a
+            >
+          </li>
+          <li>
+            <a href="admin-orders.html"
+              ><i class="fas fa-shopping-cart"></i> Đơn hàng</a
+            >
+          </li>
+          <li>
+            <a href="admin-analysis.html" class="active"
+              ><i class="fas fa-chart-line"></i> Phân tích doanh số</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="admin-main">
+        <div class="admin-header">
+          <h2>Quản lý đơn hàng</h2>
+          <div class="admin-user">
+            <img src="../image/default-avatar.jpg" alt="Admin Avatar" />
+            <span id="adminName">Admin Name</span>
+            <button class="logout-btn" onclick="adminLogout()">
+              <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        <div class="order-filters">
+          <div>
+            <label for="status-filter">Trạng thái:</label>
+            <select id="status-filter">
+              <option value="all">Tất cả</option>
+              <option value="pending">Chờ xử lý</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="shipped">Đang giao</option>
+              <option value="completed">Hoàn thành</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="date-filter">Ngày:</label>
+            <input type="date" id="date-filter" />
+          </div>
+
+          <div>
+            <label for="search-order">Tìm kiếm:</label>
+            <input
+              type="text"
+              id="search-order"
+              placeholder="Mã đơn hoặc tên KH"
+            />
+          </div>
+        </div>
+
+        <div class="recent-orders">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Số lượng</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list">
+              <!-- Orders will be loaded here dynamically -->
+            </tbody>
+          </table>
+
+          <div class="pagination">
+            <a href="#">&laquo;</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">&raquo;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Kiểm tra đăng nhập
+      document.addEventListener("DOMContentLoaded", function () {
+        const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+
+        if (!currentAdmin) {
+          window.location.href = "admin-login.html";
+          return;
+        }
+
+        // Hiển thị tên admin
+        document.getElementById("adminName").textContent =
+          currentAdmin.name || "Admin";
+
+        // Load orders
+        loadOrders();
+
+        // Add event listeners for filters
+        document
+          .getElementById("status-filter")
+          .addEventListener("change", loadOrders);
+        document
+          .getElementById("date-filter")
+          .addEventListener("change", loadOrders);
+        document
+          .getElementById("search-order")
+          .addEventListener("input", loadOrders);
+      });
+
+      function loadOrders() {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const statusFilter = document.getElementById("status-filter").value;
+        const dateFilter = document.getElementById("date-filter").value;
+        const searchTerm = document
+          .getElementById("search-order")
+          .value.toLowerCase();
+
+        let filteredOrders = orders;
+
+        // Apply filters
+        if (statusFilter !== "all") {
+          filteredOrders = filteredOrders.filter(
+            (order) => order.status === statusFilter
+          );
+        }
+
+        if (dateFilter) {
+          filteredOrders = filteredOrders.filter((order) => {
+            const orderDate = new Date(order.date).toISOString().split("T")[0];
+            return orderDate === dateFilter;
+          });
+        }
+
+        if (searchTerm) {
+          filteredOrders = filteredOrders.filter(
+            (order) =>
+              order.id.toString().includes(searchTerm) ||
+              order.customer.toLowerCase().includes(searchTerm)
+          );
+        }
+
+        // Display orders
+        const ordersList = document.getElementById("orders-list");
+        ordersList.innerHTML = "";
+
+        if (filteredOrders.length === 0) {
+          ordersList.innerHTML =
+            '<tr><td colspan="7" style="text-align: center;">Không có đơn hàng nào</td></tr>';
+          return;
+        }
+
+        filteredOrders.forEach((order) => {
+          const orderDate = new Date(order.date).toLocaleDateString("vi-VN");
+          const totalItems = order.items.reduce(
+            (sum, item) => sum + (item.quantity || 1),
+            0
+          );
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+                    <td>${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${orderDate}</td>
+                    <td>${totalItems}</td>
+                    <td>${order.total.toLocaleString("vi-VN", {
+                      style: "currency",
+                      currency: "VND",
+                    })}</td>
+                    <td class="status-${order.status}">${getStatusText(
+            order.status
+          )}</td>
+                    <td>
+                        <button class="action-btn view-btn" onclick="viewOrderDetails(${
+                          order.id
+                        })">Xem</button>
+                        <button class="action-btn edit-btn" onclick="editOrderStatus(${
+                          order.id
+                        })">Sửa</button>
+                        <button class="action-btn delete-btn" onclick="deleteOrder(${
+                          order.id
+                        })">Xóa</button>
+                    </td>
+                `;
+
+          ordersList.appendChild(row);
+        });
+      }
+
+      function getStatusText(status) {
+        const statusTexts = {
+          pending: "Chờ xử lý",
+          processing: "Đang xử lý",
+          shipped: "Đang giao",
+          completed: "Hoàn thành",
+          cancelled: "Đã hủy",
+        };
+        return statusTexts[status] || status;
+      }
+
+      function viewOrderDetails(orderId) {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const order = orders.find((o) => o.id === orderId);
+
+        if (!order) {
+          alert("Không tìm thấy đơn hàng!");
+          return;
+        }
+
+        // Kiểm tra và gán giá trị mặc định nếu thiếu thông tin
+        const customer = order.customer || "N/A";
+        const email = order.email || "N/A";
+        const phone = order.phone || "N/A";
+        const address = order.address || "N/A";
+        const orderDate = new Date(order.date).toLocaleDateString("vi-VN");
+        const paymentMethod = order.paymentMethod || "COD";
+
+        let itemsHtml = "";
+        order.items.forEach((item) => {
+          const price = parseInt(item.price.replace(/[^\d]/g, ""));
+          itemsHtml += `
+            <tr>
+                <td><img src="${
+                  item.imgSrc
+                }" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                <td>${item.title}</td>
+                <td>${item.color}</td>
+                <td>${item.size}</td>
+                <td>${item.quantity || 1}</td>
+                <td>${price.toLocaleString("vi-VN", {
+                  style: "currency",
+                  currency: "VND",
+                })}</td>
+                <td>${(price * (item.quantity || 1)).toLocaleString("vi-VN", {
+                  style: "currency",
+                  currency: "VND",
+                })}</td>
+            </tr>
+        `;
+        });
+
+        const detailsHtml = `
+        <div style="background: white; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+            <h2>Chi tiết đơn hàng #${order.id}</h2>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div>
+                    <h3>Thông tin khách hàng</h3>
+                    <p><strong>Tên:</strong> ${customer}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Điện thoại:</strong> ${phone}</p>
+                    <p><strong>Địa chỉ:</strong> ${address}</p>
+                </div>
+                <div>
+                    <h3>Thông tin đơn hàng</h3>
+                    <p><strong>Ngày đặt:</strong> ${orderDate}</p>
+                    <p><strong>Phương thức thanh toán:</strong> ${paymentMethod}</p>
+                    <p><strong>Trạng thái:</strong> <span class="status-${
+                      order.status
+                    }">${getStatusText(order.status)}</span></p>
+                </div>
+            </div>
+
+            <h3>Sản phẩm</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                <thead>
+                    <tr>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Màu sắc</th>
+                        <th>Size</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${itemsHtml}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6" style="text-align: right;"><strong>Tổng cộng:</strong></td>
+                        <td><strong>${order.total.toLocaleString("vi-VN", {
+                          style: "currency",
+                          currency: "VND",
+                        })}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div style="text-align: center;">
+                <button onclick="printOrder(${
+                  order.id
+                })" style="padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">In đơn hàng</button>
+                <button onclick="closeModal()" style="padding: 10px 20px; background: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px;">Đóng</button>
+            </div>
+        </div>
+    `;
+
+        const modal = document.createElement("div");
+        modal.style.position = "fixed";
+        modal.style.top = "0";
+        modal.style.left = "0";
+        modal.style.width = "100%";
+        modal.style.height = "100%";
+        modal.style.backgroundColor = "rgba(0,0,0,0.5)";
+        modal.style.display = "flex";
+        modal.style.justifyContent = "center";
+        modal.style.alignItems = "center";
+        modal.style.zIndex = "1000";
+        modal.innerHTML = detailsHtml;
+
+        document.body.appendChild(modal);
+
+        // Add close function
+        window.closeModal = function () {
+          document.body.removeChild(modal);
+        };
+
+        window.printOrder = function (orderId) {
+          alert(`In đơn hàng #${orderId}`);
+        };
+      }
+      function editOrderStatus(orderId) {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const orderIndex = orders.findIndex((o) => o.id === orderId);
+
+        if (orderIndex === -1) {
+          alert("Không tìm thấy đơn hàng!");
+          return;
+        }
+
+        const newStatus = prompt(
+          `Cập nhật trạng thái đơn hàng #${orderId}:\n\n1. Chờ xử lý\n2. Đang xử lý\n3. Đang giao\n4. Hoàn thành\n5. Đã hủy\n\nNhập số tương ứng:`
+        );
+
+        if (!newStatus) return;
+
+        let status;
+        switch (newStatus) {
+          case "1":
+            status = "pending";
+            break;
+          case "2":
+            status = "processing";
+            break;
+          case "3":
+            status = "shipped";
+            break;
+          case "4":
+            status = "completed";
+            break;
+          case "5":
+            status = "cancelled";
+            break;
+          default:
+            alert("Lựa chọn không hợp lệ!");
+            return;
+        }
+
+        // Cập nhật trạng thái đơn hàng
+        orders[orderIndex].status = status;
+        localStorage.setItem("orders", JSON.stringify(orders));
+        loadOrders();
+        alert("Cập nhật trạng thái thành công!");
+      }
+
+      function deleteOrder(orderId) {
+        if (!confirm(`Bạn có chắc chắn muốn xóa đơn hàng #${orderId}?`)) {
+          return;
+        }
+
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const updatedOrders = orders.filter((o) => o.id !== orderId);
+
+        localStorage.setItem("orders", JSON.stringify(updatedOrders));
+        loadOrders();
+        alert("Đã xóa đơn hàng thành công!");
+      }
+
+      function adminLogout() {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "admin-login.html";
+      }
+    </script>
+  </body>
+</html>

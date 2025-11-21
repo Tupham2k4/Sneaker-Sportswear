@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Sản phẩm</title>
+    <link rel="stylesheet" href="../css/style-admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #e21111;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #211e1e;
+      }
+
+      img {
+        max-width: 60px;
+      }
+
+      input,
+      button {
+        padding: 6px;
+        margin: 4px 2px;
+      }
+
+      .form-container {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <h3>Sneaker Admin</h3>
+          <p>Trang quản trị hệ thống</p>
+        </div>
+        <ul class="admin-menu">
+          <li>
+            <a href="admin-dashboard.html"
+              ><i class="fas fa-tachometer-alt"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="admin-product.html"
+              ><i class="fas fa-shoe-prints"></i> Sản phẩm</a
+            >
+          </li>
+          <li>
+            <a href="admin-orders.html"
+              ><i class="fas fa-shopping-cart"></i> Đơn hàng</a
+            >
+          </li>
+          <li>
+            <a href="admin-analysis.html" class="active"
+              ><i class="fas fa-chart-line"></i> Phân tích doanh số</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="admin-main">
+        <div class="admin-header">
+          <h2>Quản lý Sản phẩm</h2>
+          <div class="admin-user">
+            <img src="../image/default-avatar.jpg" alt="Admin Avatar" />
+            <span id="adminName">Admin Name</span>
+            <button class="logout-btn" onclick="adminLogout()">
+              <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        <div class="form-container">
+          <input type="hidden" id="product-id" />
+          <input type="text" id="product-name" placeholder="Tên sản phẩm" />
+          <input
+            type="text"
+            id="product-price"
+            placeholder="Giá (vd: 2.000.000₫)"
+          />
+          <input type="text" id="product-image" placeholder="Ảnh URL" />
+          <input
+            type="text"
+            id="product-color"
+            placeholder="Màu (cách nhau bởi dấu phẩy)"
+          />
+          <input
+            type="text"
+            id="product-size"
+            placeholder="Size (cách nhau bởi dấu phẩy)"
+          />
+          <input type="text" id="product-infor1" placeholder="Thông tin 1" />
+          <input type="text" id="product-infor2" placeholder="Thông tin 2" />
+          <input type="text" id="product-infor3" placeholder="Thông tin 3" />
+          <input type="text" id="product-infor4" placeholder="Thông tin 4" />
+          <button onclick="saveProduct()">Lưu</button>
+          <button onclick="resetForm()">Reset</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tên</th>
+              <th>Giá</th>
+              <th>Ảnh</th>
+              <th>Màu</th>
+              <th>Size</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="product-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="../js/database.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+        if (currentAdmin) {
+          document.getElementById("adminName").textContent =
+            currentAdmin.name || "Admin";
+        } else {
+          window.location.href = "admin-login.html";
+        }
+      });
+
+      function adminLogout() {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "admin-login.html";
+      }
+
+      const table = document.getElementById("product-table");
+
+      function renderProducts() {
+        table.innerHTML = "";
+        products.forEach((p, index) => {
+          table.innerHTML += `
+          <tr>
+            <td>${p.id}</td>
+            <td>${p.name}</td>
+            <td>${p.price}</td>
+            <td><img src="../${p.images[0]}" alt=""></td>
+            <td>${p.colors.join(", ")}</td>
+            <td>${p.sizes.join(", ")}</td>
+            <td>
+              <button onclick="editProduct(${index})">Sửa</button>
+              <button onclick="deleteProduct(${index})">Xóa</button>
+            </td>
+          </tr>`;
+        });
+      }
+
+      function saveProduct() {
+        const id = document.getElementById("product-id").value;
+        const name = document.getElementById("product-name").value;
+        const price = document.getElementById("product-price").value;
+        const image = document.getElementById("product-image").value;
+        const colors = document
+          .getElementById("product-color")
+          .value.split(",")
+          .map((c) => c.trim());
+        const sizes = document
+          .getElementById("product-size")
+          .value.split(",")
+          .map((s) => s.trim());
+        const infor1 = document.getElementById("product-infor1").value;
+        const infor2 = document.getElementById("product-infor2").value;
+        const infor3 = document.getElementById("product-infor3").value;
+        const infor4 = document.getElementById("product-infor4").value;
+
+        const newProduct = {
+          id: id ? products[+id].id : products.length + 1,
+          name,
+          price,
+          images: [image],
+          colors,
+          sizes,
+          infor1,
+          infor2,
+          infor3,
+          infor4,
+        };
+
+        if (id) {
+          products[+id] = newProduct;
+        } else {
+          products.push(newProduct);
+        }
+
+        saveProductsToLocalStorage(); // Lưu vào localStorage
+        renderProducts();
+        resetForm();
+      }
+
+      function editProduct(index) {
+        const p = products[index];
+        document.getElementById("product-id").value = index;
+        document.getElementById("product-name").value = p.name;
+        document.getElementById("product-price").value = p.price;
+        document.getElementById("product-image").value = p.images[0];
+        document.getElementById("product-color").value = p.colors.join(", ");
+        document.getElementById("product-size").value = p.sizes.join(", ");
+      }
+
+      function deleteProduct(index) {
+        if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) {
+          products.splice(index, 1);
+          renderProducts();
+        }
+      }
+
+      function resetForm() {
+        document.getElementById("product-id").value = "";
+        document.getElementById("product-name").value = "";
+        document.getElementById("product-price").value = "";
+        document.getElementById("product-image").value = "";
+        document.getElementById("product-color").value = "";
+        document.getElementById("product-size").value = "";
+      }
+
+      renderProducts();
+      // Lưu danh sách sản phẩm vào localStorage
+      function saveProductsToLocalStorage() {
+        localStorage.setItem("products", JSON.stringify(products));
+      }
+
+      // Tải danh sách sản phẩm từ localStorage
+      function loadProductsFromLocalStorage() {
+        const storedProducts = JSON.parse(localStorage.getItem("products"));
+        if (storedProducts) {
+          products = storedProducts;
+        }
+      }
+
+      // Gọi hàm tải sản phẩm từ localStorage khi trang tải
+      loadProductsFromLocalStorage();
+
+      // Cập nhật hàm xóa sản phẩm
+      function deleteProduct(index) {
+        if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) {
+          products.splice(index, 1);
+          saveProductsToLocalStorage(); // Lưu vào localStorage
+          renderProducts();
+        }
+      }
+
+      // Gọi hàm hiển thị sản phẩm
+      renderProducts();
+    </script>
+  </body>
+</html>

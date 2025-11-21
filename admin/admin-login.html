@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Admin - Sneaker</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <style>
+        .admin-login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .admin-login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #333;
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .switch-form a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="admin-login-container">
+        <h2><i class="fas fa-lock"></i> Đăng nhập Admin</h2>
+        <div id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Mật khẩu</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button class="login-btn" onclick="adminLogin()">Đăng nhập</button>
+            <div id="loginError" class="error-message"></div>
+            <div class="switch-form">
+                Chưa có tài khoản? <a href="#" onclick="showRegisterForm()">Đăng ký</a>
+            </div>
+        </div>
+
+        <div id="registerForm" style="display: none;">
+            <div class="form-group">
+                <label for="regName">Họ tên</label>
+                <input type="text" id="regName" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Mật khẩu</label>
+                <input type="password" id="regPassword" required>
+            </div>
+            <div class="form-group">
+                <label for="regConfirmPassword">Nhập lại mật khẩu</label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+            <button class="login-btn" onclick="adminRegister()">Đăng ký</button>
+            <div id="registerError" class="error-message"></div>
+            <div class="switch-form">
+                Đã có tài khoản? <a href="#" onclick="showLoginForm()">Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hiển thị form đăng ký
+        function showRegisterForm() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('loginError').textContent = '';
+        }
+        
+        // Hiển thị form đăng nhập
+        function showLoginForm() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerError').textContent = '';
+        }
+        
+        // Đăng ký admin
+        function adminRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            // Validate
+            if (password !== confirmPassword) {
+                document.getElementById('registerError').textContent = 'Mật khẩu không khớp!';
+                return;
+            }
+            
+            // Lấy danh sách admin từ localStorage
+            let admins = JSON.parse(localStorage.getItem('admins')) || [];
+            
+            // Kiểm tra email đã tồn tại chưa
+            if (admins.some(admin => admin.email === email)) {
+                document.getElementById('registerError').textContent = 'Email đã được đăng ký!';
+                return;
+            }
+            
+            // Thêm admin mới
+            admins.push({
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password, // Trong thực tế nên mã hóa mật khẩu
+                createdAt: new Date().toISOString()
+            });
+            
+            // Lưu vào localStorage
+            localStorage.setItem('admins', JSON.stringify(admins));
+            
+            alert('Đăng ký thành công! Vui lòng đăng nhập.');
+            showLoginForm();
+        }
+        
+        // Đăng nhập admin
+        function adminLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Lấy danh sách admin từ localStorage
+            const admins = JSON.parse(localStorage.getItem('admins')) || [];
+            
+            // Tìm admin
+            const admin = admins.find(admin => admin.email === email && admin.password === password);
+            
+            if (admin) {
+                // Lưu thông tin admin đã đăng nhập
+                localStorage.setItem('currentAdmin', JSON.stringify(admin));
+                
+                // Chuyển hướng đến trang admin
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                document.getElementById('loginError').textContent = 'Email hoặc mật khẩu không đúng!';
+            }
+        }
+    </script>
+</body>
+</html>

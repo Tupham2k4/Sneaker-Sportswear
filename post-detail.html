@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sneaker</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="css/style3.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <header>
+      <img src="./image/banner.png" style="width: 100%; height: auto" />
+    </header>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/post-detail.css" />
+  </head>
+  <body>
+    <!-- Thêm div thông tin user -->
+    <div
+      id="user-info"
+      style="
+        position: fixed;
+        top: 10px;
+        right: 80px;
+        color: white;
+        z-index: 1000;
+        display: none;
+      "
+    >
+      <span id="username-display"></span>
+      <a href="#" onclick="logout()" style="color: white; margin-left: 10px"
+        >Đăng xuất</a
+      >
+    </div>
+    <div id="main">
+      <div id="header">
+        <ul id="nav">
+          <li><a href="trangchu.html">Trang chủ</a></li>
+          <li><a href="gioithieu.html">Giới thiệu</a></li>
+          <li><a href="sanpham.html">Sản phẩm</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+          <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+        <div id="mobile-menu" class="mobile-menu-btn">
+          <i
+            class="fal fa-bars fa-lg"
+            style="color: white; font-size: 20px; line-height: 46px"
+          ></i>
+        </div>
+        <form id="search-box" onsubmit="return false;">
+          <input type="text" id="search-text" placeholder="Tìm kiếm" required />
+          <button id="search-icon" onclick="performSearch()">
+            <i class="far fa-search fa-lg" style="color: white"></i>
+          </button>
+        </form>
+        <!-- Thay thế phần user icon hiện tại bằng đoạn code này -->
+        <div class="user" id="user-container">
+          <a href="dangnhap.html" id="user-link">
+            <img
+              id="user-avatar"
+              src="image/default-avatar.jpg"
+              style="display: none"
+            />
+            <i
+              id="user-icon"
+              class="fal fa-user fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i>
+          </a>
+          <div class="user-menu" id="user-menu">
+            <ul>
+              <li>
+                <a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a>
+              </li>
+              <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+              <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="shopping">
+          <a href="#"
+            ><i
+              class="fal fa-shopping-cart fa-lg"
+              style="color: white; font-size: 20px; line-height: 46px"
+            ></i
+          ></a>
+        </div>
+      </div>
+    </div>
+    <!-- Giỏ hàng -->
+    <div class="cart">
+      <h2 class="cart-title">Giỏ Hàng</h2>
+
+      <!-- Chi tiết sản phẩm  -->
+      <div class="cart-content"></div>
+
+      <!-- Tổng tiền   -->
+      <div class="total">
+        <div class="total-title">Tổng</div>
+        <div class="total-price">0đ</div>
+      </div>
+      <!-- Button Mua ngay  -->
+      <button
+        type="button"
+        class="btn-buy"
+        onclick="window.location.href='thanhtoan.html'"
+      >
+        Mua ngay
+      </button>
+      <!-- Đóng giỏ hàng  -->
+      <i class="fal fa-times fa-xs" id="cart-close"></i>
+    </div>
+    <!-- Main Content -->
+    <main class="post-detail-main">
+      <div class="container">
+        <div class="post-content-wrapper">
+          <div class="post-detail-content">
+            <div class="post-meta">
+              <div class="post-date" id="post-date">28/05/2024</div>
+              <div class="post-category">
+                <a href="#" id="post-category">HVAC</a>
+              </div>
+              <div class="post-comments">
+                <a href="#comments">0 Bình luận</a>
+              </div>
+            </div>
+
+            <h1 class="post-title" id="post-title">Bài viết mẫu</h1>
+
+            <div class="post-featured-image">
+              <img src="" alt="" id="post-featured-image" />
+            </div>
+
+            <div class="post-body" id="post-body"></div>
+
+            <div class="post-share">
+              <span class="share-label">Chia sẻ:</span>
+              <div class="share-buttons">
+                <a href="#" class="facebook"
+                  ><i class="fab fa-facebook-f"></i> Facebook</a
+                >
+                <a href="#" class="twitter"
+                  ><i class="fab fa-twitter"></i> Twitter</a
+                >
+                <a href="#" class="pinterest"
+                  ><i class="fab fa-pinterest-p"></i> Pinterest</a
+                >
+                <a href="#" class="linkedin"
+                  ><i class="fab fa-linkedin-in"></i> LinkedIn</a
+                >
+              </div>
+            </div>
+
+            <div class="post-comments" id="comments">
+              <h3 class="comments-title">Để lại bình luận</h3>
+              <div class="comment-form">
+                <form action="#" method="post">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Họ và tên"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Email"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="SĐT"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      placeholder="Message"
+                    ></textarea>
+                  </div>
+
+                  <div class="form-checkbox">
+                    <input type="checkbox" id="save-info" name="save-info" />
+                    <label for="save-info"
+                      >Lưu thông tin chi tiết của tôi trong trình duyệt này cho
+                      lần bình luận tiếp theo.</label
+                    >
+                  </div>
+
+                  <button type="submit" class="submit-button">
+                    Đăng bình luận
+                  </button>
+                </form>
+              </div>
+              <!-- comments list will be inserted here -->
+              <h3 style="text-align: left">Bình luận của khách hàng</h3>
+              <div
+                id="comments-list"
+                style="
+                  text-align: left;
+                  font-size: 13pt;
+                  margin-top: 20px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                "
+              ></div>
+            </div>
+          </div>
+          <div class="sidebar-widget recent-posts">
+            <h3 class="widget-title">Bài viết mới nhất</h3>
+            <div class="recent-post-items" id="recent-posts">
+              <!-- Recent posts will be inserted here by JavaScript -->
+            </div>
+          </div>
+
+          <div class="sidebar-widget tags">
+            <h3 class="widget-title">Từ khóa phổ biến</h3>
+            <div class="tag-cloud">
+              <a href="#">Giày chạy bộ</a>
+              <a href="#">Sneaker</a>
+              <a href="#">Nike</a>
+              <a href="#">Nike Air Force 1</a>
+              <a href="#">Nike Jordan 1</a>
+              <a href="#">Adidas</a>
+              <a href="#">Biti's</a>
+              <a href="#">New Balance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="js/posts-database.js"></script>
+    <script src="js/page.js"></script>
+    <script src="js/main3.js"></script>
+    <script src="js/giohang.js"></script>
+    <script>
+      (function () {
+        // Lấy id bài từ query string, mặc định 'post' nếu không có
+        function getQueryParam(name) {
+          const params = new URLSearchParams(window.location.search);
+          return params.get(name);
+        }
+
+        const postId = getQueryParam("id") || "post";
+        const STORAGE_KEY = "postComments_" + postId;
+        const AUTHOR_KEY = "commentAuthorInfo";
+
+        const form = document.querySelector("#comments .comment-form form");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const messageInput = document.getElementById("message");
+        const saveInfoCheckbox = document.getElementById("save-info");
+        const list = document.getElementById("comments-list");
+
+        function loadComments() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveComments(arr) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        }
+
+        function renderComments() {
+          const comments = loadComments();
+          list.innerHTML = "";
+          if (comments.length === 0) {
+            list.innerHTML =
+              '<div style="color:#666">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</div>';
+            return;
+          }
+          comments
+            .slice()
+            .reverse()
+            .forEach((c) => {
+              const node = document.createElement("div");
+              node.style.padding = "12px";
+              node.style.border = "1px solid #eee";
+              node.style.borderRadius = "6px";
+              node.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong>${escapeHtml(c.name)}</strong>
+                <small style="color:#888">${new Date(
+                  c.date
+                ).toLocaleString()}</small>
+              </div>
+              <div style="white-space:pre-wrap;">${escapeHtml(c.text)}</div>
+            `;
+              list.appendChild(node);
+            });
+        }
+
+        function escapeHtml(str) {
+          if (!str) return "";
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        // restore saved author info
+        (function restoreAuthor() {
+          try {
+            const raw = localStorage.getItem(AUTHOR_KEY);
+            if (raw) {
+              const info = JSON.parse(raw);
+              if (info.name) nameInput.value = info.name;
+              if (info.email) emailInput.value = info.email;
+              if (info.phone) phoneInput.value = info.phone;
+            }
+          } catch (e) {}
+        })();
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const phone = phoneInput.value.trim();
+          const text = messageInput.value.trim();
+          if (!name || !text) {
+            alert("Vui lòng nhập tên và nội dung bình luận.");
+            return;
+          }
+
+          const comments = loadComments();
+          const comment = {
+            id: Date.now(),
+            name,
+            email,
+            phone,
+            text,
+            date: new Date().toISOString(),
+          };
+          comments.push(comment);
+          saveComments(comments);
+
+          // save author info if checkbox checked
+          if (saveInfoCheckbox && saveInfoCheckbox.checked) {
+            try {
+              localStorage.setItem(
+                AUTHOR_KEY,
+                JSON.stringify({ name, email, phone })
+              );
+            } catch (e) {}
+          }
+
+          // reset message, keep name/email if saved
+          messageInput.value = "";
+          renderComments();
+          // scroll to comment
+          setTimeout(() => {
+            list.scrollIntoView({ behavior: "smooth", block: "end" });
+          }, 50);
+        });
+
+        // initial render
+        renderComments();
+      })();
+    </script>
+    <!--Scroll-to-top-->
+    <script>
+      let mybutton = document.getElementById("myBtn");
+
+      window.addEventListener("scroll", function () {
+        if (document.documentElement.scrollTop > 200) {
+          mybutton.classList.add("show");
+          mybutton.classList.remove("hide");
+        } else {
+          //127.0.0.1:3000/trangchu.html
+          http: mybutton.classList.add("hide");
+          setTimeout(() => {
+            mybutton.classList.remove("show");
+          }, 300); // Ẩn sau khi hiệu ứng hoàn thành
+        }
+      });
+
+      // Cuộn lên với hiệu ứng mượt
+      function topFunction() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+    <script>
+      var header = document.getElementById("header");
+      var mobileMenu = document.getElementById("mobile-menu");
+      mobileMenu.onclick = function () {
+        var isClose = header.clientHeight === 46;
+        if (isClose) {
+          header.style.height = "auto";
+        } else {
+          header.style.height = "46px";
+        }
+      };
+    </script>
+    <script>
+      // Xử lý tìm kiếm với Debounce
+      let searchDebounce;
+      document
+        .getElementById("search-box")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const keyword = document.getElementById("search-text").value.trim();
+          if (keyword) {
+            window.location.href = `ket-qua-tim-kiem.html?q=${encodeURIComponent(
+              keyword
+            )}`;
+          }
+        });
+
+      document
+        .getElementById("search-text")
+        .addEventListener("input", function (e) {
+          clearTimeout(searchDebounce);
+          searchDebounce = setTimeout(() => {
+            const keyword = e.target.value.trim();
+            if (keyword.length >= 2) {
+              // Có thể thêm AJAX để load kết quả động
+              // Hoặc giữ nguyên chuyển trang
+            }
+          }, 300);
+        });
+    </script>
+    <script>
+      // Kiểm tra đăng nhập khi trang tải
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLoggedIn = localStorage.getItem("isUserLoggedIn");
+        const userAvatar = document.getElementById("user-avatar");
+        const userIcon = document.getElementById("user-icon");
+        const userMenu = document.getElementById("user-menu");
+        const user = document.querySelector(".user");
+
+        user.addEventListener("mouseenter", function () {
+          userMenu.style.display = "block";
+        });
+
+        user.addEventListener("mouseleave", function () {
+          userMenu.style.display = "none";
+        });
+        if (isLoggedIn === "true") {
+          const user = JSON.parse(localStorage.getItem("currentUser"));
+          if (user) {
+            // Hiển thị tên và nút đăng xuất
+            document.getElementById("user-info").style.display = "block";
+            document.getElementById("username-display").textContent =
+              user.fullname || user.email;
+
+            // Hiển thị avatar hoặc icon
+            if (user.avatar && user.avatar !== "image/default-avatar.jpg") {
+              userAvatar.src = user.avatar;
+              userAvatar.style.display = "block";
+              userIcon.style.display = "none";
+            } else {
+              userIcon.classList.add("fa-user-check");
+            }
+          }
+        }
+      });
+
+      // Hàm đăng xuất
+      function logout() {
+        localStorage.removeItem("isUserLoggedIn");
+        localStorage.removeItem("currentUser");
+        window.location.href = "trangchu.html";
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLoggedIn = localStorage.getItem("isUserLoggedIn");
+        const userAvatar = document.getElementById("user-avatar");
+        const userIcon = document.getElementById("user-icon");
+
+        if (isLoggedIn === "true") {
+          const user = JSON.parse(localStorage.getItem("currentUser"));
+          if (user) {
+            // Hiển thị avatar hoặc icon
+            if (user.avatar && user.avatar !== "image/default-avatar.jpg") {
+              userAvatar.src = user.avatar;
+              userAvatar.style.display = "block";
+              userIcon.style.display = "none";
+            } else {
+              userIcon.classList.add("fa-user-check");
+            }
+          }
+        }
+      });
+    </script>
+    <script>
+      // Lấy danh sách sản phẩm từ localStorage
+      function loadProducts() {
+        const storedProducts = JSON.parse(localStorage.getItem("products"));
+        if (storedProducts) {
+          return storedProducts;
+        }
+        return []; // Trả về mảng rỗng nếu không có sản phẩm
+      }
+
+      // Hiển thị sản phẩm trên trang chủ
+      function renderProducts() {
+        const products = JSON.parse(localStorage.getItem("products")) || [];
+        const productContainer = document.querySelector(".products");
+        productContainer.innerHTML = ""; // Xóa nội dung cũ
+
+        products.forEach((product) => {
+          const productHTML = `
+      <li>
+        <div class="product-item">
+          <div class="product-top">
+            <a href="product-detail.html?id=${product.id}" class="product-thumb">
+              <img src="${product.images[0]}" alt="${product.name}" />
+            </a>
+            <a href="product-detail.html?id=${product.id}" class="buy-now">Mua ngay</a>
+          </div>
+          <div class="product-info">
+            <a href="product-detail.html?id=${product.id}" class="product-name">${product.name}</a>
+            <div class="product-price">${product.price}</div>
+          </div>
+        </div>
+      </li>
+    `;
+          productContainer.innerHTML += productHTML;
+        });
+      }
+
+      // Gọi hàm hiển thị sản phẩm khi trang tải
+      document.addEventListener("DOMContentLoaded", renderProducts);
+    </script>
+  </body>
+</html>

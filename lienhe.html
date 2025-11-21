@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sneaker</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link
+    href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <header><img src="./image/banner.png" style="width: 100%; height: auto;"></header>
+    
+</head>
+<div id="main">
+    <div id="header">
+        <ul id="nav">
+            <li><a href="trangchu.html">Trang chủ</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+        <div id="mobile-menu" class="mobile-menu-btn">
+            <i class="fal fa-bars fa-lg" style="color: white;font-size: 20px;line-height: 46px;"></i>
+        </div>
+        <form action="" id="search-box">
+            <input type="text" id="search-text" placeholder="Tìm kiếm" required>
+            <button id="search-icon"><i class="far fa-search fa-lg" style="color: white;"></i></button>
+        </form>
+        <div class="user" id="user-container">
+            <a href="dangnhap.html" id="user-link">
+              <img id="user-avatar" src="image/default-avatar.jpg" style="display: none;" />
+              <i id="user-icon" class="fal fa-user fa-lg" style="color: white; font-size: 20px; line-height: 46px;"></i>
+            </a>
+            <div class="user-menu" id="user-menu">
+              <ul>
+                <li><a href="thong-tin-tai-khoan.html">Thông tin tài khoản</a></li>
+                <li><a href="donhangcuatoi.html">Đơn hàng của tôi</a></li>
+                <li><a href="#" onclick="logout()">Đăng xuất</a></li>
+              </ul>
+            </div>
+          </div>
+        <div class="shopping">
+            <a href="#"><i class="fal fa-shopping-cart fa-lg"
+                    style="color: white;font-size: 20px;line-height: 46px;"></i></a>
+        </div>
+    </div>
+</div>
+<div class="cart">
+    <h2 class="cart-title">Giỏ Hàng</h2>
+
+    <!-- CONTENT  -->
+    <div class="cart-content"></div>
+
+    <!-- TOTAL   -->
+    <div class="total">
+      <div class="total-title">Tổng</div>
+      <div class="total-price">0đ</div>
+    </div>
+    <!-- BUY BUTTON  -->
+    <button type="button" class="btn-buy">Mua ngay</button>
+    <!-- CART CLOSE  -->
+    <i class="bx bx-x" id="cart-close"></i>
+  </div>
+<div id="slide">
+    <img src="image/anh1.jpg" id="hinh">
+    <i class="fas fa-chevron-left nav prev" onclick="prev()"></i>
+    <i class="fas fa-chevron-right nav next" onclick="next()"></i>
+</div>
+<script>
+    var arr_hinh = [
+        "image/anh1.jpg",
+        "image/anh2.jpg",
+        "image/anh3.jpg",
+        "image/anh4.jpg",
+    ];
+    var index = 0;
+
+    function prev() {
+        index--;
+        if (index < 0) index = arr_hinh.length - 1;
+        document.getElementById("hinh").src = arr_hinh[index];
+    }
+
+    function next() {
+        index++;
+        if (index >= arr_hinh.length) index = 0;
+        document.getElementById("hinh").src = arr_hinh[index];
+    }
+</script>
+<br>
+ <!-- Contact Info Section -->
+ <section class="contact-info">
+    <div class="container">
+        <div class="contact-info-grid">
+            <div class="contact-card">
+                <div class="icon-container">
+                    <i class="fal fa-envelope fa-lg"></i>                </div>
+                <h3>Gửi email</h3>
+                <p>quangtupham2k4@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon-container">
+                    <i class="fal fa-phone-alt fa-lg"></i>                </div>
+                <h3>Liên hệ ngay</h3>
+                <p>(+84) 0367-495-771</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon-container">
+                    <i class="fal fa-map-marker-alt fa-lg"></i>                </div>
+                <h3>Địa chỉ</h3>
+                <p>Khu 7, xã Thanh Uyên, huyện Tam Nông, tỉnh Phú Thọ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container-fluid">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1533.3473842346543!2d105.26594402198822!3d21.33338219630587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDIwJzAwLjIiTiAxMDXCsDE2JzAxLjQiRQ!5e1!3m2!1svi!2s!4v1717055730367!5m2!1svi!2s" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="contact-form">
+    <div class="container">
+        <div class="contact-form-wrapper">
+            <button class="email-button">GỬI EMAIL</button>
+            <h2>Liên hệ với chúng tôi nếu có thắc mắc</h2>
+            <p>Nếu bạn có thắc mắc gì về sản phẩm của chúng tôi, đừng ngận ngại để lại lời nhắn để chúng tôi phản hồi lại bạn sớm nhất!</p>
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Họ tên*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email*" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Số điện thoại*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="address" placeholder="Chủ đề*" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Nội dung" rows="5"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Gửi liên hệ</button>
+            </form>
+        </div>
+    </div>
+</section>
+<a href="" class="product-text">#Thương hiệu nổi tiếng</a>
+<p style="text-align: center; font-size: 11pt;"> Chúng tôi luôn mang đến cho bạn những sản phẩm<br> tốt nhất của các
+    thương hiệu nổi tiếng trên thế giới</p>
+<br>
+<div class="container">
+    <div class="brand-box">
+        <div class="brand-item"><a href="#"><img src="image/nike_logo.jpg" alt="Nike Logo"></a></div>
+        <div class="brand-item"><a href="#"><img src="image/adidas_logo.jpg" alt="Adidas Logo"></a></div>
+        <div class="brand-item"><a href="#"><img src="image/bitis_logo.jpg" alt="Biti's Logo"></a></div>
+        <div class="brand-item"><a href="#"><img src="image/LV_logo.png" alt="LV Logo"></a></div>
+        <div class="brand-item"><a href="#"><img src="image/converse_logo.jpg" alt="Converse Logo"></a></div>
+        <div class="brand-item"><a href="#"><img src="image/MLB_logo.png" alt="MLB Logo"></a></div>
+    </div>
+</div>
+<br><br>
+<footer class="footer">
+    <div class="container1">
+        <div class="row">
+            <div class="footer-col">
+                <h4> Thông tin liên hệ</h4>
+                <p>Sneaker Sportware là nhà phân phối các sản phẩm giày thể thao, thời trang của các hãng nổi tiếng
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Khu 7, xã Thanh Uyên, huyện Tam Nông, tỉnh Phú Thọ </p>
+                <P><i class="fas fa-phone-alt"></i> Phone: 0367495771</P>
+                <p><i class="fas fa-envelope"></i> Email: quangtupham2k4@gmail.com</p>
+                <p><i class="fas fa-shopping-cart"></i> Shopee: shopee.vn/sneakersportware</p>
+            </div>
+            <div class="footer-col">
+                <h4>GET SOCIAL</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=100046952413826"><i class="fab fa-facebook fa-lg"
+                            style="color: #0e54cd;"></i></a>
+                    <a href="https://www.youtube.com/@hagiayen5644"><i class="fab fa-youtube fa-lg"
+                            style="color: #e40c0c;"></i></a>
+                    <a href=""><i class="fab fa-linkedin fa-lg" style="color: #0951ce;"></i></a>
+                    <a href=""><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+                <h4>Thanh toán</h4>
+                <div class="pay">
+                    <a href="#"><i class="fab fa-cc-paypal fa-lg" style="color: #74C0FC;"></i></a>
+                    <a href="#"><i class="fab fa-cc-visa fa-lg" style="color: #74C0FC;"></i></a>
+                    <a href="#"><i class="fab fa-apple-pay fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-cc-discover fa-lg" style="color: #74C0FC;"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+<script>
+    var header = document.getElementById('header');
+    var mobileMenu = document.getElementById('mobile-menu');
+    mobileMenu.onclick = function () {
+        var isClose = header.clientHeight === 46;
+        if (isClose) {
+            header.style.height = 'auto';
+        } else {
+            header.style.height = '46px';
+        }
+    }
+</script>
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Ngăn form submit mặc định
+        
+        // Lấy giá trị các trường bắt buộc
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        
+        // Kiểm tra các trường bắt buộc
+        if (name === '' || email === '' || phone === '' || address === '') {
+            alert('Vui lòng nhập đầy đủ thông tin');
+            return false;
+        }
+        
+        // Nếu tất cả đã nhập đủ
+        alert('Cảm ơn bạn đã gửi phản hồi, chúng tôi sẽ cố gắng phản hồi sớm nhất!');
+        
+        // Reset form sau khi gửi thành công (tùy chọn)
+        this.reset();
+        
+        return true;
+    });
+</script>
+<script>
+    // Kiểm tra đăng nhập khi trang tải
+  document.addEventListener('DOMContentLoaded', function () {
+    const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+    const userAvatar = document.getElementById('user-avatar');
+    const userIcon = document.getElementById('user-icon');
+    const userMenu = document.getElementById('user-menu');
+    const user = document.querySelector('.user');
+
+    // Hiển thị menu khi hover
+    user.addEventListener('mouseenter', function () {
+      userMenu.style.display = 'block';
+    });
+
+    user.addEventListener('mouseleave', function () {
+      userMenu.style.display = 'none';
+    });
+
+    // Kiểm tra trạng thái đăng nhập
+    if (isLoggedIn === 'true') {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user) {
+        // Hiển thị thông tin người dùng
+        document.getElementById('user-info').style.display = 'block';
+        document.getElementById('username-display').textContent = user.fullname || user.email;
+
+        // Hiển thị avatar hoặc icon
+        if (user.avatar && user.avatar !== 'image/default-avatar.jpg') {
+          userAvatar.src = user.avatar;
+          userAvatar.style.display = 'block';
+          userIcon.style.display = 'none';
+        } else {
+          userIcon.classList.add('fa-user-check');
+        }
+      }
+    }
+  });
+
+  // Hàm đăng xuất
+  function logout() {
+    localStorage.removeItem('isUserLoggedIn');
+    localStorage.removeItem('currentUser');
+    window.location.href = "trangchu.html";
+  }
+
+  // Xử lý menu ẩn trên mobile
+  var header = document.getElementById('header');
+  var mobileMenu = document.getElementById('mobile-menu');
+  mobileMenu.onclick = function () {
+    var isClose = header.clientHeight === 46;
+    if (isClose) {
+      header.style.height = 'auto';
+    } else {
+      header.style.height = '46px';
+    }
+  };
+</script>
+</html>

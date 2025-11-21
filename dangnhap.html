@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập - Sneaker Sportswear</title>
+    <link rel="icon" href="/image/snea.png" type="image/gif" sizes="16x16" />
+    <link rel="stylesheet" href="./fonts/themify-icons-font/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <style>
+        body {
+            background: url('./image/background.jpg');
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+
+        #wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #form-login {
+            max-width: 400px;
+            background: rgba(0, 0, 0, 80%);
+            flex-grow: 1;
+            padding: 30px 30px 40px;
+            box-shadow: 0px 0px 17px 2px rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        .form-heading {
+            font-size: 25px;
+            color: #f5f5f5;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            border-bottom: 1px solid #fff;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group i {
+            color: #fff;
+            font-size: 14px;
+            padding-right: 10px;
+        }
+
+        .form-input {
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: #f5f5f5;
+            flex-grow: 1;
+            padding: 8px 0;
+        }
+
+        .form-input::placeholder {
+            color: #f5f5f5;
+            opacity: 0.7;
+        }
+
+        #eye i {
+            padding-right: 0;
+            cursor: pointer;
+        }
+
+        .form-submit {
+            background: #007bff;
+            border: none;
+            color: #fff;
+            width: 100%;
+            padding: 12px 10px;
+            transition: 0.25s ease-in-out;
+            margin-top: 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-submit:hover {
+            background: #0069d9;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .register a:hover {
+            text-decoration: underline;
+        }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .admin-link a {
+            color: #f5f5f5;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .admin-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        .forgot-password a {
+            color: #f5f5f5;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <form action="" id="form-login" onsubmit="return loginUser()">
+            <h1 class="form-heading">Đăng nhập</h1>
+            
+            <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="form-input" placeholder="Email" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-input" placeholder="Mật khẩu" id="password" required>
+                <div id="eye">
+                    <i class="fas fa-eye" onclick="togglePassword('password', this)"></i>
+                </div>
+            </div>
+            
+            <div class="forgot-password">
+                <a href="forgot-password.html">Quên mật khẩu?</a>
+            </div>
+            
+            <input type="submit" value="Đăng nhập" class="form-submit">
+            
+            <div class="register">
+                <a href="dangky.html">Bạn chưa có tài khoản? Đăng ký tại đây</a>
+            </div>
+            
+            <div class="admin-link">
+                <a href="admin/admin-login.html">Đăng nhập với tư cách quản trị viên</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Hiển thị/ẩn mật khẩu
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        // Xử lý đăng nhập user
+        function loginUser() {
+            const email = document.getElementById('email').value.toLowerCase();
+            const password = document.getElementById('password').value;
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+        if (user) {
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            localStorage.setItem('isUserLoggedIn', 'true');
+            alert("Đăng nhập thành công!");
+            window.location.href = "trangchu.html";
+        } else {
+            alert("Email hoặc mật khẩu sai!");
+        }
+        return false;
+    }
+    </script>
+</body>
+</html>
